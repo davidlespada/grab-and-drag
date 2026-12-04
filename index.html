@@ -25,7 +25,6 @@
     <a class="brand" href="#top">Grab &amp; Drag</a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#clips">Clips</a>
-      <a href="#integration">Integration</a>
       <a href="#specs">Specs</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -114,81 +113,7 @@
   </div>
 </section>
 
-<section class="section section-alt" id="integration" aria-labelledby="integration-h">
-  <div class="wrap">
-    <h2 id="integration-h">Integration</h2>
-    <p class="section-sub">Add the GD Hand component to your character and make four connections, or parent your character to GD Demo Character, which is already wired.</p>
-    <div class="int-grid">
-      <div class="tabs">
-        <div class="tab-list" role="tablist" aria-label="Setup">
-          <button type="button" role="tab" id="tab-cpp" aria-controls="panel-cpp" aria-selected="true">C++</button>
-          <button type="button" role="tab" id="tab-bp" aria-controls="panel-bp" aria-selected="false" tabindex="-1">Blueprint</button>
-        </div>
-        <div class="tab-panel" role="tabpanel" id="panel-cpp" aria-labelledby="tab-cpp">
-<pre><code><span class="c">// MyGame.Build.cs</span>
-PublicDependencyModuleNames.AddRange(
-    new string[] { "EnhancedInput", "GrabAndDrag" });
-
-<span class="c">// MyCharacter.cpp</span>
-#include "GDHandComponent.h"
-
-AMyCharacter::AMyCharacter()
-{
-    <span class="c">// 1. Create the hand</span>
-    Hand = CreateDefaultSubobject&lt;UGDHandComponent&gt;(TEXT("Hand"));
-}
-
-void AMyCharacter::SetupPlayerInputComponent(UInputComponent* Input)
-{
-    Super::SetupPlayerInputComponent(Input);
-    Hand-&gt;BindInput(Input); <span class="c">// 2. Mapping context + actions</span>
-}
-
-void AMyCharacter::Look(const FInputActionValue&amp; Value)
-{
-    <span class="c">// 3. Weight and inspection adjust the look delta</span>
-    const FVector2D Look =
-        Hand-&gt;ProcessLookInput(Value.Get&lt;FVector2D&gt;());
-    AddControllerYawInput(Look.X);
-    AddControllerPitchInput(-Look.Y);
-}
-
-void AMyCharacter::Tick(float DeltaSeconds)
-{
-    Super::Tick(DeltaSeconds);
-    <span class="c">// 4. Dragging heavy things slows the walk</span>
-    GetCharacterMovement()-&gt;MaxWalkSpeed =
-        BaseWalkSpeed * Hand-&gt;GetCarrySpeedMultiplier();
-}</code></pre>
-        </div>
-        <div class="tab-panel" role="tabpanel" id="panel-bp" aria-labelledby="tab-bp" hidden>
-          <ol class="bp-steps">
-            <li><b>Add the component.</b> Add GD Hand to your Character Blueprint. Add GD Inventory too if you want the sample key inventory.</li>
-            <li><b>Bind input.</b> <code>Event Restarted</code> → <code>Branch</code> (Condition: <code>Is Locally Controlled</code>) → True → <code>Bind Input</code> (Target: GD Hand). Plug <code>Get Component by Class</code> (Component Class: <code>EnhancedInputComponent</code>) into the <code>Input</code> pin.</li>
-            <li><b>Route look.</b> <code>IA_Look</code> Action Value → <code>Process Look Input</code> (Target: GD Hand, pin <code>Delta</code>). Split Return Value: X → <code>Add Controller Yaw Input</code>, Y → <code>Add Controller Pitch Input</code> (keep your pitch sign). Remove the old direct connection.</li>
-            <li><b>Scale walk speed.</b> Base walk speed × <code>Get Carry Speed Multiplier</code> (Target: GD Hand) → <code>Set Max Walk Speed</code> on Character Movement. Every tick is fine. In multiplayer, run it on the owning client and the server.</li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="included">
-        <h3>Included in the plugin</h3>
-        <dl>
-          <dt>Components</dt>
-          <dd>GD Hand (<code>UGDHandComponent</code>), GD Interactable (<code>UGDInteractableComponent</code>), GD Slot (<code>UGDSlotComponent</code>), GD Detach On Pull (<code>UGDDetachableComponent</code>), GD Physics Audio (<code>UGDPhysicsAudioComponent</code>), GD Replicated Ragdoll (<code>UGDRagdollReplicationComponent</code>), GD Inventory (<code>UGDInventoryComponent</code>) + GD Item Holder (<code>IGDItemHolder</code>)</dd>
-          <dt>Actors</dt>
-          <dd>GD Door, GD Drawer, GD Lid, GD Lever, GD Valve, GD Push Button, GD Rope, GD Physics Prop, GD Inventory Pickup, GD Demo Character</dd>
-          <dt>Events</dt>
-          <dd><code>OnOpened</code>, <code>OnClosed</code>, <code>OnFullyOpened</code>, <code>OnSlammed</code>, <code>OnRattled</code>, <code>OnOpenAmountChanged</code>, <code>OnPlaced</code>, <code>OnDetached</code>, <code>OnImpact</code>, <code>OnGrabbed</code>, <code>OnReleased</code>, <code>OnUsed</code>, <code>OnFocusChanged</code></dd>
-          <dt>Extras</dt>
-          <dd>Enhanced Input (keyboard/mouse, gamepad, rumble), 4 CC0 physics audio sets, debug view (<code>GrabAndDrag.Debug 1/2</code>), offline HTML &amp; PDF manual, <code>GD_Demo</code> map</dd>
-        </dl>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="specs" aria-labelledby="specs-h">
+<section class="section section-alt" id="specs" aria-labelledby="specs-h">
   <div class="wrap">
     <h2 id="specs-h">Demo map and specs</h2>
     <div class="specs-grid">
@@ -212,7 +137,7 @@ void AMyCharacter::Tick(float DeltaSeconds)
   </div>
 </section>
 
-<section class="section section-alt" id="faq" aria-labelledby="faq-h">
+<section class="section" id="faq" aria-labelledby="faq-h">
   <div class="wrap faq">
     <h2 id="faq-h">FAQ</h2>
     <div class="faq-list">

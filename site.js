@@ -120,24 +120,3 @@ for (const box of document.querySelectorAll('[data-clip]')) {
   v.src = `${CLIP_DIR}${name}.mp4`;
   box.prepend(v);
 }
-
-/* ---------- setup tabs ---------- */
-const tabs = [...document.querySelectorAll('[role="tab"]')];
-const selectTab = tab => {
-  for (const t of tabs) {
-    const on = t === tab;
-    t.setAttribute('aria-selected', String(on));
-    t.tabIndex = on ? 0 : -1;
-    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-  }
-};
-for (const t of tabs) {
-  t.addEventListener('click', () => selectTab(t));
-  t.addEventListener('keydown', e => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const i = tabs.indexOf(t) + (e.key === 'ArrowRight' ? 1 : -1);
-    const next = tabs[(i + tabs.length) % tabs.length];
-    selectTab(next);
-    next.focus();
-  });
-}
