@@ -131,7 +131,7 @@
           <tr><th scope="row">Customization</th><td>Tunable in-editor through <code>GD Settings</code> and <code>GD Physics Audio Set</code> Data Assets, Project Settings, and per-actor Details panels without touching C++.</td></tr>
           <tr><th scope="row">Grab threshold</th><td>Up to 20 kg lifts, heavier drags. Look and walk slowdown scale with mass; threshold, reference mass, weight influence and slowdown floors are configurable.</td></tr>
           <tr><th scope="row">Not supported</th><td>Dedicated servers, VR, first-person hand meshes or animations, two players holding the same object.</td></tr>
-          <tr><th scope="row">Source and docs</th><td>Full C++ source and Blueprint exposure, plus an offline HTML &amp; PDF manual inside the plugin covering C++ and Blueprint setup, configuring every actor and component, custom inventories and UI, physics tuning, multiplayer, Blueprint reference, and troubleshooting.</td></tr>
+          <tr><th scope="row">Source and docs</th><td>Full C++ source and Blueprint exposure, plus an offline HTML &amp; PDF manual inside <code>Docs/</code> covering C++ and Blueprint setup, configuring every actor and component, custom inventories and UI, physics tuning, multiplayer, Blueprint reference, and troubleshooting — along with <code>Docs/AI_SETUP.md</code>, a dedicated Markdown guide you can point an AI coding assistant to so it sets up and connects the plugin for you.</td></tr>
           <tr><th scope="row">Support</th><td><a data-link="mail" href="#" data-show-address>Email</a></td></tr>
         </tbody>
       </table>
@@ -161,7 +161,7 @@
   <div class="wrap faq">
     <h2 id="faq-h">FAQ</h2>
     <div class="faq-list">
-      <details><summary>Is documentation included?</summary><p>Yes. The plugin ships with a detailed offline HTML manual (searchable, with dark mode) and a matching PDF manual inside <code>Docs/</code>. It covers step-by-step C++ and Blueprint setup, configuring doors, drawers, puzzles, rope and audio, plugging in your own inventory or UI, tuning physics and multiplayer, a Blueprint reference, and troubleshooting.</p></details>
+      <details><summary>Is documentation included?</summary><p>Yes. The plugin ships with a detailed offline HTML manual (searchable, with dark mode) and a matching PDF manual inside <code>Docs/</code>, covering step-by-step C++ and Blueprint setup, configuring doors, drawers, puzzles, rope and audio, plugging in your own inventory or UI, tuning physics and multiplayer, a Blueprint reference, and troubleshooting. For developers who use AI coding tools, it also includes <code>Docs/AI_SETUP.md</code> — point your AI to that file and it has all exact classes, signatures, and wiring steps to set everything up in your project.</p></details>
       <details><summary>Does it work in a Blueprint-only project?</summary><p>Yes. Fab installs it precompiled, and all gameplay features, actors, settings and events work from Blueprint.</p></details>
       <details><summary>Which kind of multiplayer?</summary><p>Listen server: one player hosts, the others join. Dedicated servers are not supported.</p></details>
       <details><summary>First person only?</summary><p>It's built for first person. Third person works by aiming from the camera (<code>ViewSource</code> = Camera Component).</p></details>
