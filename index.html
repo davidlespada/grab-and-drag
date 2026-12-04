@@ -127,12 +127,31 @@
           <tr><th scope="row">Engine</th><td data-engines-long>Unreal Engine 5.6, 5.7, 5.8 and 5.9</td></tr>
           <tr><th scope="row">Platform</th><td>Windows (Win64)</td></tr>
           <tr><th scope="row">Multiplayer</th><td>Single player and listen server. Server-authoritative hand; placed physics actors replicate automatically; GD Replicated Ragdoll component for skeletal meshes.</td></tr>
+          <tr><th scope="row">Customization</th><td>Tunable in-editor through <code>GD Settings</code> and <code>GD Physics Audio Set</code> Data Assets, Project Settings, and per-actor Details panels without touching C++.</td></tr>
           <tr><th scope="row">Grab threshold</th><td>Up to 20 kg lifts, heavier drags. Look and walk slowdown scale with mass; threshold, reference mass, weight influence and slowdown floors are configurable.</td></tr>
           <tr><th scope="row">Not supported</th><td>Dedicated servers, VR, first-person hand meshes or animations, two players holding the same object.</td></tr>
           <tr><th scope="row">Source and docs</th><td>Full C++ source and Blueprint exposure, plus an offline HTML &amp; PDF manual inside the plugin covering C++ and Blueprint setup, configuring every actor and component, custom inventories and UI, physics tuning, multiplayer, Blueprint reference, and troubleshooting.</td></tr>
           <tr><th scope="row">Support</th><td><a data-link="mail" href="#" data-show-address>Email</a></td></tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="custom-examples">
+      <h3>Customization examples (in-editor, no C++)</h3>
+      <dl class="custom-grid">
+        <div>
+          <dt>Whole-game feel via Data Assets</dt>
+          <dd>Duplicate <code>DA_GD_DefaultSettings</code> to tune reach, stiffness, <code>AutoDragMass</code>, walk/look slowdown floors, instant vs. charged throws, gamepad rumble, or one-press toggle grab — swap the asset on your character or in Project Settings.</dd>
+        </div>
+        <div>
+          <dt>Doors, drawers &amp; mechanisms</dt>
+          <dd>Drop in a <code>GD Door</code>, <code>GD Drawer</code>, <code>GD Lid</code>, <code>GD Lever</code>, or <code>GD Valve</code>, swap the mesh, and set one-way or two-way limits, damping, auto-close, latching, slam thresholds, and lock + <code>RequiredKey</code> in Details.</dd>
+        </div>
+        <div>
+          <dt>Per-prop overrides &amp; audio sets</dt>
+          <dd>Force any prop to always Grab or always Drag regardless of weight, switch focus highlights between overlay and custom depth, or assign custom <code>GD Physics Audio Set</code> Data Assets for surface-specific impacts, scrapes, creaks, and latches.</dd>
+        </div>
+      </dl>
     </div>
   </div>
 </section>
@@ -147,7 +166,7 @@
       <details><summary>First person only?</summary><p>It's built for first person. Third person works by aiming from the camera (<code>ViewSource</code> = Camera Component).</p></details>
       <details><summary>Are hand meshes or animations included?</summary><p>No. The plugin handles physics and input; the default UI is a small crosshair. Hand state and focus are exposed so you can drive your own hand mesh or icons.</p></details>
       <details><summary>VR?</summary><p>Not supported.</p></details>
-      <details><summary>Can I use my own doors and props?</summary><p>Yes. Place a GD Door or GD Drawer and swap the mesh, or add a GD Interactable to any simulating physics body.</p></details>
+      <details><summary>Can I customize feel, weights and props without C++?</summary><p>Yes. Hand feel, reach, mass threshold, slowdown, throw strength, inspect speed, highlights, rumble and sound sets are all driven by Data Assets (<code>GD Settings</code> and <code>GD Physics Audio Set</code>), Project Settings, and per-actor Details panels. Place a GD Door or GD Drawer and swap the mesh, or add a GD Interactable to any simulating physics body.</p></details>
       <details><summary>Which engine versions?</summary><p data-engines-long>Unreal Engine 5.6, 5.7, 5.8 and 5.9</p></details>
       <details><summary>How do I get help?</summary><p>Email <a data-link="mail" href="#" data-show-address>support</a> with your engine version, whether you were host or client, and the steps that reproduce the problem.</p></details>
     </div>
