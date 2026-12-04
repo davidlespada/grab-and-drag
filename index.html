@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grab &amp; Drag – Physics interaction plugin for Unreal Engine 5</title>
+<meta name="description" content="A C++ and Blueprint physics hand for Unreal Engine 5. Pick up and throw props, drag heavy objects and ragdolls by the grabbed bone, and pull physics doors, drawers, levers and valves. Single player and listen-server co-op.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dlespada.com/grab-and-drag/">
+<meta property="og:title" content="Grab & Drag – Physics interaction plugin for UE5">
+<meta property="og:description" content="Pick up and throw props, drag ragdolls by the grabbed bone, pull physics doors, drawers, levers and valves. C++ and Blueprint, listen-server co-op.">
+<meta property="og:image" content="https://dlespada.com/grab-and-drag/media/overview.jpg">
+<meta name="theme-color" content="#101113">
+<link rel="icon" href="media/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top">Grab &amp; Drag</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#clips">Clips</a>
+      <a href="#integration">Integration</a>
+      <a href="#specs">Specs</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-sm btn-secondary" data-link="demo" href="#">Demo</a>
+      <a class="btn btn-sm btn-primary" data-link="fab" data-hide-soon href="#">Fab</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-h">Grab &amp; Drag</h1>
+      <p class="hero-sub">A C++ and Blueprint physics hand for Unreal Engine 5. Pick up and throw props, drag heavy objects and ragdolls by the grabbed bone, and pull physics doors, drawers, levers and valves, in single player or listen-server co-op.</p>
+      <p class="hero-req">Supports <span data-engines-long>Unreal Engine 5.6, 5.7, 5.8 and 5.9</span> on Windows.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" data-link="demo" href="#">Download Windows demo</a>
+        <a class="btn btn-secondary" data-link="fab" data-soon="Coming to Fab" href="#">Get on Fab</a>
+      </div>
+    </div>
+    <div class="frame hero-media" data-clip="hero">
+      <img class="still" src="media/overview.jpg" width="1280" height="720" alt="Top-down view of the GD_Demo map">
+      <span class="frame-label">Demo map overview</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="clips" aria-labelledby="clips-h">
+  <div class="wrap">
+    <h2 id="clips-h">Core interactions</h2>
+
+    <h3 class="group-h">Grab, drag and ragdolls</h3>
+    <div class="clip-grid">
+      <figure class="clip-card">
+        <div class="frame" data-clip="body" data-note="Mannequin on the floor. Grab the wrist, walk back two steps."></div>
+        <figcaption><h4>Ragdoll limb dragging</h4><p>Grab any bone on a simulating skeletal mesh. Force applies at the grab point, and the total body mass scales look and walk speed.</p></figcaption>
+      </figure>
+      <figure class="clip-card">
+        <div class="frame" data-clip="drag" data-note="2 kg crate lifts. Cut to the 120 kg crate: it pivots and scrapes."></div>
+        <figcaption><h4>Mass-based grab vs. drag</h4><p>Objects up to 20 kg lift into the hand. Heavier objects drag from the grabbed point with capped upward lift and floor scraping. Threshold, reference mass, weight influence and slowdown floors are configurable.</p></figcaption>
+      </figure>
+      <figure class="clip-card">
+        <div class="frame" data-clip="lift" data-note="Pick up a small crate, hold R to turn it, throw it down the lane."></div>
+        <figcaption><h4>Lift, inspect and throw</h4><p>Pick up light props, rotate them in hand without locking movement, adjust hold distance, and throw (instant or charged).</p></figcaption>
+      </figure>
+    </div>
+
+    <h3 class="group-h">Doors and mechanisms</h3>
+    <div class="clip-grid">
+      <figure class="clip-card">
+        <div class="frame" data-clip="door" data-note="Pull the demo door toward you, step back, hold it half open."></div>
+        <figcaption><h4>Free-camera doors</h4><p>Pull doors toward you or push them open while keeping full camera control. The character steps back automatically when an inward door meets the capsule.</p></figcaption>
+      </figure>
+      <figure class="clip-card">
+        <div class="frame" data-clip="lock" data-note="Pull the locked door, it rattles. Take the key from the chest. Same pull opens it."></div>
+        <figcaption><h4>Locked doors and keys</h4><p>Locked doors allow 3° of physical play and rattle on pull. If the player carries the matching key, the same pull unlocks and opens the door.</p></figcaption>
+      </figure>
+      <figure class="clip-card">
+        <div class="frame" data-clip="drawers" data-note="Pull a drawer out, then lift the chest lid past upright."></div>
+        <figcaption><h4>Drawers, lids and hatches</h4><p>Constrained sliders and hinges on any axis, with auto-close, latching and slam events.</p></figcaption>
+      </figure>
+      <figure class="clip-card">
+        <div class="frame" data-clip="mechanisms" data-note="Lever down, valve two turns, button press. One take."></div>
+        <figcaption><h4>Levers, valves and buttons</h4><p>Built-in presets that report a normalized open amount from 0 to 1 and fire Blueprint events on every machine.</p></figcaption>
+      </figure>
+    </div>
+
+    <h3 class="group-h">Puzzles, rope and co-op</h3>
+    <div class="clip-grid">
+      <figure class="clip-card">
+        <div class="frame" data-clip="puzzle" data-note="Fuse into the socket, master lever, lamps on. Tear a nailed board off."></div>
+        <figcaption><h4>Sockets and breakaway props</h4><p>Snap items into GD Slot sockets (fuses, cranks) and tear pinned boards free with GD Detach On Pull.</p></figcaption>
+      </figure>
+      <figure class="clip-card">
+        <div class="frame" data-clip="rope" data-note="Grab the rope halfway, swing it, let go."></div>
+        <figcaption><h4>Simulated hanging rope</h4><p>Multi-segment physics rope you can grab, pull and swing from any segment.</p></figcaption>
+      </figure>
+      <figure class="clip-card">
+        <div class="frame" data-clip="coop" data-note="Listen server, two windows side by side. Client drags the ragdoll, host watches."></div>
+        <figcaption><h4>Listen-server co-op</h4><p>The server runs every hand and simulates props, doors, ropes and ragdolls. Tested on separate host and client processes with 100&nbsp;ms added latency each way.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="integration" aria-labelledby="integration-h">
+  <div class="wrap">
+    <h2 id="integration-h">Integration</h2>
+    <p class="section-sub">Add the GD Hand component to your character and make four connections, or parent your character to GD Demo Character, which is already wired.</p>
+    <div class="int-grid">
+      <div class="tabs">
+        <div class="tab-list" role="tablist" aria-label="Setup">
+          <button type="button" role="tab" id="tab-cpp" aria-controls="panel-cpp" aria-selected="true">C++</button>
+          <button type="button" role="tab" id="tab-bp" aria-controls="panel-bp" aria-selected="false" tabindex="-1">Blueprint</button>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-cpp" aria-labelledby="tab-cpp">
+<pre><code><span class="c">// MyGame.Build.cs</span>
+PublicDependencyModuleNames.AddRange(
+    new string[] { "EnhancedInput", "GrabAndDrag" });
+
+<span class="c">// MyCharacter.cpp</span>
+#include "GDHandComponent.h"
+
+AMyCharacter::AMyCharacter()
+{
+    <span class="c">// 1. Create the hand</span>
+    Hand = CreateDefaultSubobject&lt;UGDHandComponent&gt;(TEXT("Hand"));
+}
+
+void AMyCharacter::SetupPlayerInputComponent(UInputComponent* Input)
+{
+    Super::SetupPlayerInputComponent(Input);
+    Hand-&gt;BindInput(Input); <span class="c">// 2. Mapping context + actions</span>
+}
+
+void AMyCharacter::Look(const FInputActionValue&amp; Value)
+{
+    <span class="c">// 3. Weight and inspection adjust the look delta</span>
+    const FVector2D Look =
+        Hand-&gt;ProcessLookInput(Value.Get&lt;FVector2D&gt;());
+    AddControllerYawInput(Look.X);
+    AddControllerPitchInput(-Look.Y);
+}
+
+void AMyCharacter::Tick(float DeltaSeconds)
+{
+    Super::Tick(DeltaSeconds);
+    <span class="c">// 4. Dragging heavy things slows the walk</span>
+    GetCharacterMovement()-&gt;MaxWalkSpeed =
+        BaseWalkSpeed * Hand-&gt;GetCarrySpeedMultiplier();
+}</code></pre>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-bp" aria-labelledby="tab-bp" hidden>
+          <ol class="bp-steps">
+            <li><b>Add the component.</b> Add GD Hand to your Character Blueprint. Add GD Inventory too if you want the sample key inventory.</li>
+            <li><b>Bind input.</b> <code>Event Restarted</code> → <code>Branch</code> (Condition: <code>Is Locally Controlled</code>) → True → <code>Bind Input</code> (Target: GD Hand). Plug <code>Get Component by Class</code> (Component Class: <code>EnhancedInputComponent</code>) into the <code>Input</code> pin.</li>
+            <li><b>Route look.</b> <code>IA_Look</code> Action Value → <code>Process Look Input</code> (Target: GD Hand, pin <code>Delta</code>). Split Return Value: X → <code>Add Controller Yaw Input</code>, Y → <code>Add Controller Pitch Input</code> (keep your pitch sign). Remove the old direct connection.</li>
+            <li><b>Scale walk speed.</b> Base walk speed × <code>Get Carry Speed Multiplier</code> (Target: GD Hand) → <code>Set Max Walk Speed</code> on Character Movement. Every tick is fine. In multiplayer, run it on the owning client and the server.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="included">
+        <h3>Included in the plugin</h3>
+        <dl>
+          <dt>Components</dt>
+          <dd>GD Hand (<code>UGDHandComponent</code>), GD Interactable (<code>UGDInteractableComponent</code>), GD Slot (<code>UGDSlotComponent</code>), GD Detach On Pull (<code>UGDDetachableComponent</code>), GD Physics Audio (<code>UGDPhysicsAudioComponent</code>), GD Replicated Ragdoll (<code>UGDRagdollReplicationComponent</code>), GD Inventory (<code>UGDInventoryComponent</code>) + GD Item Holder (<code>IGDItemHolder</code>)</dd>
+          <dt>Actors</dt>
+          <dd>GD Door, GD Drawer, GD Lid, GD Lever, GD Valve, GD Push Button, GD Rope, GD Physics Prop, GD Inventory Pickup, GD Demo Character</dd>
+          <dt>Events</dt>
+          <dd><code>OnOpened</code>, <code>OnClosed</code>, <code>OnFullyOpened</code>, <code>OnSlammed</code>, <code>OnRattled</code>, <code>OnOpenAmountChanged</code>, <code>OnPlaced</code>, <code>OnDetached</code>, <code>OnImpact</code>, <code>OnGrabbed</code>, <code>OnReleased</code>, <code>OnUsed</code>, <code>OnFocusChanged</code></dd>
+          <dt>Extras</dt>
+          <dd>Enhanced Input (keyboard/mouse, gamepad, rumble), 4 CC0 physics audio sets, debug view (<code>GrabAndDrag.Debug 1/2</code>), offline HTML &amp; PDF manual, <code>GD_Demo</code> map</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="specs" aria-labelledby="specs-h">
+  <div class="wrap">
+    <h2 id="specs-h">Demo map and specs</h2>
+    <div class="specs-grid">
+      <figure class="demo-shot">
+        <div class="frame"><img src="media/overview.jpg" width="1280" height="720" alt="Top-down view of the GD_Demo map with weight stations, doors and puzzle rooms" loading="lazy"></div>
+        <figcaption><code>GD_Demo</code> ships with the plugin: weight stations from 2 to 120 kg, a throw lane, a locked door with a key in a chest, a Manny ragdoll, a lever, valve and button, nailed boards, a fuse puzzle and a rope. Every piece is a normal actor you can copy into your own levels.</figcaption>
+      </figure>
+      <table class="spec-table">
+        <caption class="sr-only">Specs and limitations</caption>
+        <tbody>
+          <tr><th scope="row">Engine</th><td data-engines-long>Unreal Engine 5.6, 5.7, 5.8 and 5.9</td></tr>
+          <tr><th scope="row">Platform</th><td>Windows (Win64)</td></tr>
+          <tr><th scope="row">Multiplayer</th><td>Single player and listen server. Server-authoritative hand; placed physics actors replicate automatically; GD Replicated Ragdoll component for skeletal meshes.</td></tr>
+          <tr><th scope="row">Grab threshold</th><td>Up to 20 kg lifts, heavier drags. Look and walk slowdown scale with mass; threshold, reference mass, weight influence and slowdown floors are configurable.</td></tr>
+          <tr><th scope="row">Not supported</th><td>Dedicated servers, VR, first-person hand meshes or animations, two players holding the same object.</td></tr>
+          <tr><th scope="row">Source and docs</th><td>Full C++ source, Blueprint exposure, offline HTML &amp; PDF manual inside the plugin.</td></tr>
+          <tr><th scope="row">Support</th><td><a data-link="mail" href="#" data-show-address>Email</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq">
+    <h2 id="faq-h">FAQ</h2>
+    <div class="faq-list">
+      <details><summary>Does it work in a Blueprint-only project?</summary><p>Yes. Fab installs it precompiled, and all gameplay features, actors, settings and events work from Blueprint.</p></details>
+      <details><summary>Which kind of multiplayer?</summary><p>Listen server: one player hosts, the others join. Dedicated servers are not supported.</p></details>
+      <details><summary>First person only?</summary><p>It's built for first person. Third person works by aiming from the camera (<code>ViewSource</code> = Camera Component).</p></details>
+      <details><summary>Are hand meshes or animations included?</summary><p>No. The plugin handles physics and input; the default UI is a small crosshair. Hand state and focus are exposed so you can drive your own hand mesh or icons.</p></details>
+      <details><summary>VR?</summary><p>Not supported.</p></details>
+      <details><summary>Can I use my own doors and props?</summary><p>Yes. Place a GD Door or GD Drawer and swap the mesh, or add a GD Interactable to any simulating physics body.</p></details>
+      <details><summary>Which engine versions?</summary><p data-engines-long>Unreal Engine 5.6, 5.7, 5.8 and 5.9</p></details>
+      <details><summary>How do I get help?</summary><p>Email <a data-link="mail" href="#" data-show-address>support</a> with your engine version, whether you were host or client, and the steps that reproduce the problem.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p>Grab &amp; Drag by David L. Espada. Unreal Engine is a trademark of Epic Games, Inc.</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a data-link="mail" href="#">Support</a>
+      <a data-link="fab" data-hide-soon href="#">Fab</a>
+      <a data-link="demo" href="#">Demo</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
