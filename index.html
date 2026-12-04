@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://dlespada.com/grab-and-drag/">
 <meta property="og:title" content="Grab & Drag – Physics interaction plugin for UE5">
 <meta property="og:description" content="Pick up and throw props, drag ragdolls by the grabbed bone, pull physics doors, drawers, levers and valves. C++ and Blueprint, listen-server co-op.">
-<meta property="og:image" content="https://dlespada.com/grab-and-drag/media/overview.jpg">
+<meta property="og:image" content="https://dlespada.com/grab-and-drag/media/social.png">
 <meta name="theme-color" content="#101113">
 <link rel="icon" href="media/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +41,7 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1 id="hero-h">Grab &amp; Drag</h1>
-      <p class="hero-sub">A C++ and Blueprint physics hand for Unreal Engine 5. Pick up and throw props, drag heavy objects and ragdolls by the grabbed bone, and pull physics doors, drawers, levers and valves, in single player or listen-server co-op.</p>
+      <p class="hero-sub">A native C++ physics hand for Unreal Engine 5 with full Blueprint exposure — built without Blueprint Tick overhead. Pick up and throw props, drag heavy objects and ragdolls by the grabbed bone, and pull physics doors, drawers, levers and valves, in single player or listen-server co-op.</p>
       <p class="hero-req">Supports <span data-engines-long>Unreal Engine 5.6, 5.7, 5.8 and 5.9</span> on Windows.</p>
       <div class="btn-row">
         <a class="btn btn-primary" data-link="demo" href="#">Download Windows demo</a>
@@ -126,6 +126,7 @@
         <tbody>
           <tr><th scope="row">Engine</th><td data-engines-long>Unreal Engine 5.6, 5.7, 5.8 and 5.9</td></tr>
           <tr><th scope="row">Platform</th><td>Windows (Win64)</td></tr>
+          <tr><th scope="row">Performance</th><td>Core system written 100% in compiled C++ with zero Blueprint Tick overhead. Idle subsystems disable tick when unused, impacts are event-driven, and networked actors use capped-rate replication with client smoothing.</td></tr>
           <tr><th scope="row">Multiplayer</th><td>Single player and listen server. Server-authoritative hand; placed physics actors replicate automatically; GD Replicated Ragdoll component for skeletal meshes.</td></tr>
           <tr><th scope="row">Customization</th><td>Tunable in-editor through <code>GD Settings</code> and <code>GD Physics Audio Set</code> Data Assets, Project Settings, and per-actor Details panels without touching C++.</td></tr>
           <tr><th scope="row">Grab threshold</th><td>Up to 20 kg lifts, heavier drags. Look and walk slowdown scale with mass; threshold, reference mass, weight influence and slowdown floors are configurable.</td></tr>
