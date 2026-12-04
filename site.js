@@ -5,8 +5,8 @@ const CONFIG = {
   fabUrl: '',            // Fab listing URL (fill in once published)
   demoUrl: 'https://github.com/davidlespada/grab-and-drag/releases/latest',
   supportEmail: 'davidlespada@gmail.com',
-  engines: 'UE 5.6–5.9', // keep in sync with the versions actually uploaded to Fab
-  enginesLong: 'Unreal Engine 5.6, 5.7, 5.8 and 5.9',
+  engines: 'UE 5.6–5.8', // keep in sync with the versions actually uploaded to Fab
+  enginesLong: 'Unreal Engine 5.6, 5.7 and 5.8',
   showRecordingNotes: false, // flip to true locally while recording clips; keep false in production
 };
 

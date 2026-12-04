@@ -42,7 +42,7 @@
     <div class="hero-copy">
       <h1 id="hero-h">Grab &amp; Drag</h1>
       <p class="hero-sub">A native C++ physics hand for Unreal Engine 5 with full Blueprint exposure — built without Blueprint Tick overhead. Pick up and throw props, drag heavy objects and ragdolls by the grabbed bone, and pull physics doors, drawers, levers and valves, in single player or listen-server co-op.</p>
-      <p class="hero-req">Supports <span data-engines-long>Unreal Engine 5.6, 5.7, 5.8 and 5.9</span> on Windows, Mac, and Linux.</p>
+      <p class="hero-req">Supports <span data-engines-long>Unreal Engine 5.6, 5.7 and 5.8</span> on Windows, Mac, and Linux.</p>
       <div class="btn-row">
         <a class="btn btn-primary" data-link="demo" href="#">Download Windows demo</a>
         <a class="btn btn-secondary" data-link="fab" data-soon="Coming to Fab" href="#">Get on Fab</a>
@@ -124,7 +124,7 @@
       <table class="spec-table">
         <caption class="sr-only">Specs and limitations</caption>
         <tbody>
-          <tr><th scope="row">Engine</th><td data-engines-long>Unreal Engine 5.6, 5.7, 5.8 and 5.9</td></tr>
+          <tr><th scope="row">Engine</th><td><span data-engines-long>Unreal Engine 5.6, 5.7 and 5.8</span> (also compatible with 5.9 Preview; official 5.9 support will be added when 5.9 releases).</td></tr>
           <tr><th scope="row">Platforms</th><td>Windows (Win64), Mac, and Linux (pure standard Unreal C++ with full source included; playable demo download is Win64).</td></tr>
           <tr><th scope="row">Performance</th><td>Core system written 100% in compiled C++ with zero Blueprint Tick overhead. Idle subsystems disable tick when unused, impacts are event-driven, and networked actors use capped-rate replication with client smoothing.</td></tr>
           <tr><th scope="row">Multiplayer</th><td>Single player and listen server. Server-authoritative hand; placed physics actors replicate automatically; GD Replicated Ragdoll component for skeletal meshes.</td></tr>
@@ -168,7 +168,7 @@
       <details><summary>Are hand meshes or animations included?</summary><p>No. The plugin handles physics and input; the default UI is a small crosshair. Hand state and focus are exposed so you can drive your own hand mesh or icons.</p></details>
       <details><summary>VR?</summary><p>Not supported.</p></details>
       <details><summary>Can I customize feel, weights and props without C++?</summary><p>Yes. Hand feel, reach, mass threshold, slowdown, throw strength, inspect speed, highlights, rumble and sound sets are all driven by Data Assets (<code>GD Settings</code> and <code>GD Physics Audio Set</code>), Project Settings, and per-actor Details panels. Place a GD Door or GD Drawer and swap the mesh, or add a GD Interactable to any simulating physics body.</p></details>
-      <details><summary>Which engine versions?</summary><p data-engines-long>Unreal Engine 5.6, 5.7, 5.8 and 5.9</p></details>
+      <details><summary>Which engine versions?</summary><p><span data-engines-long>Unreal Engine 5.6, 5.7 and 5.8</span>. It is also tested and compatible with UE 5.9 Preview, and will be updated with official 5.9 support as soon as 5.9 releases.</p></details>
       <details><summary>How do I get help?</summary><p>Email <a data-link="mail" href="#" data-show-address>support</a> with your engine version, whether you were host or client, and the steps that reproduce the problem.</p></details>
     </div>
   </div>
