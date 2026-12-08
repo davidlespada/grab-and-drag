@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="plugin-version" content="1.0.0">
+<title>Grab &amp; Drag — Documentation</title>
+<meta name="description" content="Grab &amp; Drag for Unreal Engine 5: setup, components, settings, multiplayer and Blueprint/C++ reference.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dlespada.com/grab-and-drag/docs/">
+<meta property="og:title" content="Grab &amp; Drag — Documentation">
+<meta property="og:description" content="Setup, components, Data Assets, listen-server multiplayer, and Blueprint/C++ reference for Grab &amp; Drag (UE 5.6–5.8).">
+<meta property="og:image" content="https://dlespada.com/grab-and-drag/media/social.png">
+<link rel="icon" href="../media/icon.png">
+<style>
+:root {
+  --bg: #ffffff; --side-bg: #f6f8fa; --surface: #f6f8fa; --border: #d0d7de;
+  --text: #1f2328; --muted: #59636e; --accent: #0969da; --code-bg: #f3f4f6;
+  --info: #0969da; --info-bg: #ddf4ff; --warn: #9a6700; --warn-bg: #fff8c5; --tip: #1a7f37; --tip-bg: #dafbe1;
+  --hl: #fff8c5; --sel: #ddf4ff;
+  --side: 272px;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117; --side-bg: #161b22; --surface: #161b22; --border: #30363d;
+    --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; --code-bg: #1c2128;
+    --info: #58a6ff; --info-bg: #121d2f; --warn: #d29922; --warn-bg: #1f1a10; --tip: #3fb950; --tip-bg: #12201a;
+    --hl: #3b2e05; --sel: #1f2d42;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1117; --side-bg: #161b22; --surface: #161b22; --border: #30363d;
+  --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; --code-bg: #1c2128;
+  --info: #58a6ff; --info-bg: #121d2f; --warn: #d29922; --warn-bg: #1f1a10; --tip: #3fb950; --tip-bg: #12201a;
+  --hl: #3b2e05; --sel: #1f2d42;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 var(--sans); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, kbd, pre { font-family: var(--mono); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* sidebar */
+.side { position: fixed; inset: 0 auto 0 0; width: var(--side); background: var(--side-bg); border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 10; }
+.side-head { padding: 16px 16px 10px; }
+.brand { font-weight: 600; font-size: 15px; color: var(--text); }
+.side-links { display: flex; gap: 10px; margin-top: 6px; font-size: 12.5px; }
+.side-links a { color: var(--muted); }
+.side-links a:hover { color: var(--accent); }
+.search { padding: 4px 16px 10px; border-bottom: 1px solid var(--border); }
+.search input { width: 100%; padding: 6px 10px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: 14px var(--sans); }
+.results { list-style: none; margin: 0; padding: 6px 8px 16px; overflow-y: auto; flex: 1; }
+.results li { margin: 0; }
+.results button { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 4px; padding: 5px 8px; color: var(--text); font: 13px/1.4 var(--sans); cursor: pointer; }
+.results button:hover, .results button.on { background: var(--sel); }
+.results .r-name { font-family: var(--mono); font-size: 12.5px; }
+.results .r-name.r-heading { font-family: var(--sans); font-size: 13.5px; font-weight: 600; }
+.results .r-where { display: block; color: var(--muted); font-size: 12px; }
+.results .r-empty { padding: 8px; color: var(--muted); font-size: 13px; }
+.toc { flex: 1; overflow-y: auto; padding: 6px 8px 20px; }
+.toc h4 { margin: 16px 8px 2px; font-size: 13px; font-weight: 600; color: var(--text); }
+.toc a { display: block; padding: 3px 8px 3px 14px; border-radius: 4px; color: var(--text); font-size: 14px; }
+.toc a:hover { background: var(--border); text-decoration: none; }
+.toc a.on { color: var(--accent); background: var(--sel); font-weight: 600; }
+.side-foot { padding: 10px 16px; border-top: 1px solid var(--border); }
+.theme { border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 4px; padding: 4px 10px; font: 13px var(--sans); cursor: pointer; }
+
+/* main */
+.main { margin-left: var(--side); padding: 32px 40px 96px; }
+.doc { max-width: 820px; }
+.doc-head { padding-bottom: 4px; }
+h1 { font-size: 28px; line-height: 1.25; font-weight: 600; margin: 0 0 10px; }
+.meta { margin: 0; max-width: 46rem; }
+section { padding-top: 28px; }
+h2 { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+h3 { font-size: 17px; line-height: 1.35; font-weight: 600; margin: 24px 0 8px; }
+p { margin: 0 0 12px; }
+.lead { color: var(--text); }
+ul, ol { padding-left: 24px; margin: 0 0 14px; }
+li + li { margin-top: 4px; }
+code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; font-size: .86em; }
+kbd { display: inline-block; padding: 0 .4em; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; background: var(--surface); font-size: .8em; line-height: 1.6; }
+b, strong { font-weight: 600; }
+.ui { font-weight: 600; }
+
+pre { position: relative; background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; overflow-x: auto; font-size: 13px; line-height: 1.55; margin: 0 0 16px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+pre .c { color: var(--muted); }
+pre .k { color: var(--accent); }
+pre.flow { line-height: 1.5; }
+.copy { position: absolute; top: 6px; right: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--muted); border-radius: 4px; font: 12px var(--sans); padding: 2px 8px; cursor: pointer; }
+.copy:hover { color: var(--text); }
+
+.table-wrap { overflow-x: auto; margin: 4px 0 18px; }
+table { width: 100%; border-collapse: collapse; margin: 4px 0 18px; font-size: 14px; }
+.table-wrap table { margin: 0; }
+th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+thead th { background: var(--surface); font-weight: 600; white-space: nowrap; }
+td:first-child { white-space: nowrap; }
+td code { white-space: nowrap; }
+tr.group td { background: var(--surface); font-weight: 600; }
+
+.callout { border-left: 3px solid; border-radius: 0 4px 4px 0; padding: 8px 14px; margin: 0 0 16px; font-size: 14.5px; }
+.callout p:last-child { margin: 0; }
+.callout-label { font-weight: 600; margin-right: 4px; }
+.info { border-color: var(--info); background: var(--info-bg); }
+.warn { border-color: var(--warn); background: var(--warn-bg); }
+.tip { border-color: var(--tip); background: var(--tip-bg); }
+
+.steps { padding-left: 24px; }
+.steps > li { margin-bottom: 14px; }
+.steps > li::marker { font-weight: 600; }
+
+.weight-table td { font-variant-numeric: tabular-nums; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 40px 0 0; }
+.foot-note { font-size: 14px; margin-top: 12px; }
+
+.flash { animation: flash 1.5s ease-out; }
+@keyframes flash { from { background: var(--hl); } to { background: transparent; } }
+tr.flash td { animation: flash 1.5s ease-out; }
+
+.print-toc { display: none; }
+.menu-btn { display: none; }
+@media (max-width: 900px) {
+  .side { transform: translateX(-100%); transition: transform .15s ease; width: min(86vw, 300px); }
+  .side.open { transform: none; }
+  .main { margin-left: 0; padding: 60px 16px 80px; }
+  .menu-btn { display: block; position: fixed; top: 10px; left: 10px; z-index: 11; border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 4px; padding: 5px 10px; font: 14px var(--sans); }
+  .table-wrap table { min-width: 660px; }
+}
+@media print {
+  /* Beats both dark-theme selectors so a PDF is always light. */
+  html:root:not([data-print]) {
+    --bg: #fff; --surface: #f6f8fa; --border: #d0d7de; --text: #1f2328; --muted: #59636e; --accent: #0969da; --code-bg: #f6f8fa;
+    --info-bg: #f2f8ff; --warn-bg: #fffbeb; --tip-bg: #f0fdf4; color-scheme: light;
+  }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { margin: 16mm 14mm; }
+  body { font-size: 10pt; line-height: 1.5; }
+  .side, .menu-btn, .copy { display: none !important; }
+  .main { margin: 0; padding: 0; }
+  .doc { max-width: none; }
+  .print-toc { display: block; margin: 14pt 0 18pt; padding: 12pt 14pt; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; break-inside: avoid; }
+  .print-toc-title { font-size: 12pt; font-weight: 600; margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 1px solid var(--border); }
+  .print-toc-grid { columns: 2; column-gap: 24pt; }
+  .print-toc-group { break-inside: avoid; margin-bottom: 8pt; }
+  .print-toc-group h4 { margin: 0 0 3pt; font-size: 9.5pt; font-weight: 600; color: var(--text); }
+  .print-toc-group ul { list-style: none; margin: 0; padding: 0; }
+  .print-toc-group li { margin: 1.5pt 0; font-size: 9pt; line-height: 1.35; }
+  .print-toc-group a { color: var(--accent); text-decoration: none; }
+  section { padding-top: 14pt; }
+  h2, h3, h2 + p, h3 + p { break-after: avoid; }
+  h2 { break-before: auto; font-size: 15pt; }
+  h3 { font-size: 11.5pt; }
+  .table-wrap { overflow: visible; }
+  table { display: table; min-width: 0 !important; font-size: 8.8pt; }
+  thead { display: table-header-group; }
+  tr, pre, .callout { break-inside: avoid; }
+  td:first-child, thead th { white-space: normal; }
+  td code { white-space: nowrap; }
+  pre { white-space: pre-wrap; overflow: visible; font-size: 8.2pt; }
+  pre.flow { white-space: pre; font-size: 7.5pt; }
+  a { color: var(--accent); }
+}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" type="button" aria-controls="side" aria-expanded="false">Contents</button>
+
+<aside class="side" id="side">
+  <div class="side-head">
+    <div class="brand">Grab &amp; Drag</div>
+    <div class="side-links">
+      <a href="../">&larr; Overview</a>
+      <a href="https://www.fab.com/listings/18cfb035-c2a0-4dcc-be64-d6a5d0c32786" target="_blank" rel="noopener">Get on Fab</a>
+    </div>
+  </div>
+  <div class="search">
+    <label class="sr-only" for="q">Search headings and symbols</label>
+    <input id="q" type="search" placeholder="Search (press /)" autocomplete="off" aria-controls="results">
+  </div>
+  <ul class="results" id="results" aria-label="Search results" hidden></ul>
+  <nav class="toc" id="toc" aria-label="Contents">
+    <h4>Get started</h4>
+    <a href="#start">Start here</a>
+    <a href="#classes">Class overview</a>
+    <a href="#demo">Play the demo</a>
+    <a href="#setup-bp">Blueprint character</a>
+    <a href="#setup-cpp">C++ character</a>
+    <a href="#input">Controls &amp; input</a>
+    <h4>How it works</h4>
+    <a href="#modes">Grab, drag, constrained</a>
+    <a href="#weight">Weight</a>
+    <h4>Building blocks</h4>
+    <a href="#props">Props</a>
+    <a href="#ragdolls">Ragdolls</a>
+    <a href="#doors">Doors, drawers, lids</a>
+    <a href="#locks">Locks, keys, inventory</a>
+    <a href="#mechanisms">Levers, valves, buttons</a>
+    <a href="#rope">Rope</a>
+    <a href="#detach">Detach on pull</a>
+    <a href="#slots">Slots</a>
+    <h4>Polish</h4>
+    <a href="#audio">Sound &amp; rumble</a>
+    <a href="#ui">Crosshair &amp; UI</a>
+    <a href="#multiplayer">Multiplayer</a>
+    <h4>Reference</h4>
+    <a href="#settings">Settings</a>
+    <a href="#api">Blueprint reference</a>
+    <a href="#debug">Debug mode</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <a href="#limits">Limits</a>
+    <a href="#support">Support &amp; credits</a>
+  </nav>
+  <div class="side-foot"><button class="theme" type="button" id="theme">Dark theme</button></div>
+</aside>
+
+<main class="main" id="top">
+<article class="doc">
+
+<header class="doc-head">
+  <h1>Grab &amp; Drag — Documentation</h1>
+  <p class="meta">This manual covers version <span data-version></span> of the plugin, for Unreal Engine 5.6 to 5.8 on Windows, Mac, and Linux (also compatible with 5.9 Preview; official 5.9 support will be added when 5.9 releases). All gameplay features work from both Blueprint and C++ (two optional hooks, <code>GetHandView</code> and <code>GetItemHolder</code>, are C++ overrides).</p>
+</header>
+
+<nav class="print-toc" id="print-toc" aria-label="Contents (print)">
+  <div class="print-toc-title">Contents</div>
+  <div class="print-toc-grid" id="print-toc-grid"></div>
+</nav>
+
+<!-- ===================================================== -->
+<section id="start">
+<h2>Start here</h2>
+<p>Grab &amp; Drag is one character component, <b>GD Hand</b>, plus a set of preconfigured interactive actors. The hand traces from the player's view and acts on simulating physics bodies: light ones are picked up, heavy ones are dragged, and bodies on a joint (doors, drawers, levers) are pulled along that joint. Objects stay live simulating physics bodies instead of attaching to the camera or playing canned animations.</p>
+<p>Where to start:</p>
+<ul>
+  <li><a href="#demo">Play the demo</a>: every feature in <code>GD_Demo</code>, about 2 minutes.</li>
+  <li><a href="#setup-bp">Add it to your Blueprint character</a> (or <a href="#setup-cpp">C++ character</a>): one component and four connections.</li>
+  <li><a href="#doors">Build your level</a>: doors, locks, mechanisms, slots and rope.</li>
+</ul>
+</section>
+
+<!-- ===================================================== -->
+<section id="classes">
+<h2>Class overview</h2>
+<table>
+<thead><tr><th>Class</th><th>Editor name</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td><code>UGDHandComponent</code></td><td>GD Hand</td><td>The player's hand. Focus, grab, drag, throw, inspect, input and weight slowdown. <a href="#setup-bp">Setup</a></td></tr>
+<tr><td><code>UGDInteractableComponent</code></td><td>GD Interactable</td><td>Per-object tuning: handling policy, kind, felt weight, pickups. <a href="#props">Props</a></td></tr>
+<tr><td><code>AGDPhysicsProp</code></td><td>GD Physics Prop</td><td>Replicated physics prop with mesh, interactable and audio. <a href="#props">Props</a></td></tr>
+<tr><td><code>AGDInventoryPickup</code></td><td>GD Inventory Pickup</td><td>Physics prop preconfigured as an inventory pickup. <a href="#locks">Locks, keys, inventory</a></td></tr>
+<tr><td><code>AGDConstrainedActor</code></td><td>GD Constrained Actor</td><td>Base for jointed actors: limits, auto-close, latch, lock, open amount and events. <a href="#doors">Doors</a></td></tr>
+<tr><td><code>AGDDoor</code>, <code>AGDDrawer</code>, <code>AGDLid</code></td><td>GD Door, GD Drawer, GD Lid</td><td>Hinge and slider presets. <a href="#doors">Doors, drawers, lids</a></td></tr>
+<tr><td><code>AGDLever</code>, <code>AGDValve</code>, <code>AGDPushButton</code></td><td>GD Lever, GD Valve, GD Push Button</td><td>Mechanism presets. <a href="#mechanisms">Levers, valves, buttons</a></td></tr>
+<tr><td><code>AGDRope</code></td><td>GD Rope</td><td>Hanging multi-segment physics rope. <a href="#rope">Rope</a></td></tr>
+<tr><td><code>UGDSlotComponent</code></td><td>GD Slot</td><td>Socket that snaps a matching object into place. <a href="#slots">Slots</a></td></tr>
+<tr><td><code>UGDDetachableComponent</code></td><td>GD Detach On Pull</td><td>Keeps a prop pinned until pulled hard enough. <a href="#detach">Detach on pull</a></td></tr>
+<tr><td><code>UGDPhysicsAudioComponent</code></td><td>GD Physics Audio</td><td>Impact, scrape, movement and mechanism sounds. <a href="#audio">Sound &amp; rumble</a></td></tr>
+<tr><td><code>UGDPhysicsAudio</code></td><td>GD Physics Audio Set</td><td>Data asset holding sound variations and speed thresholds for a role or prop. <a href="#audio">Sound &amp; rumble</a></td></tr>
+<tr><td><code>UGDRagdollReplicationComponent</code></td><td>GD Replicated Ragdoll</td><td>Server-simulated ragdoll pose for clients. <a href="#ragdolls">Ragdolls</a></td></tr>
+<tr><td><code>UGDInventoryComponent</code></td><td>GD Inventory</td><td>Sample stacking inventory for keys and pickups. <a href="#locks">Locks, keys, inventory</a></td></tr>
+<tr><td><code>IGDItemHolder</code></td><td>GD Item Holder</td><td>Interface to connect your own inventory. <a href="#locks">Locks, keys, inventory</a></td></tr>
+<tr><td><code>UGDCrosshairWidget</code>, <code>AGDInteractionHUD</code></td><td>GD Crosshair Widget, GD Interaction HUD</td><td>Default crosshair/debug widget and sample inventory HUD. <a href="#ui">Crosshair &amp; UI</a></td></tr>
+<tr><td><code>UGDSettings</code></td><td>GD Settings</td><td>Data asset with all hand tuning. <a href="#settings">Settings</a></td></tr>
+<tr><td><code>AGDDemoCharacter</code></td><td>GD Demo Character</td><td>Pre-wired character with hand, inventory, look and movement. <a href="#setup-bp">Setup</a></td></tr>
+</tbody></table>
+</section>
+
+<!-- ===================================================== -->
+<section id="demo">
+<h2>Play the demo</h2>
+<ol class="steps">
+  <li>Enable <span class="ui">Grab &amp; Drag - Physics Interaction System</span> in <span class="ui">Edit › Plugins</span> (Enhanced Input enables automatically as a dependency). Restart the editor if asked.</li>
+  <li>In the Content Browser, open <span class="ui">Settings</span> and tick <span class="ui">Show Plugin Content</span>.</li>
+  <li>Open <code>/GrabAndDrag/Demo/Maps/GD_Demo</code> and press <span class="ui">Play</span>.</li>
+  <li>Walk to a small crate and hold <kbd>E</kbd> or the left mouse button. Let go to drop it.</li>
+</ol>
+<p>The map has a station for each feature: weights from 2 to 120 kg, a throw lane, swing and locked doors, a 3-drawer dresser and arched chest with a key, a ragdoll, a lever, valve and push button, a fuse box and master lever that light the lamps, nailed boards and a rope.</p>
+<div class="callout tip"><p>Try co-op right away: in the <span class="ui">Play</span> menu set <span class="ui">Number of Players</span> to 2 and <span class="ui">Net Mode</span> to <span class="ui">Play As Listen Server</span>.</p></div>
+<p>The demo uses its own game mode, controller and character (<b>GD Demo Character</b>), so it doesn't touch your project settings.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="setup-bp">
+<h2>Add it to a Blueprint character</h2>
+<p class="lead">Fastest route: make a Character Blueprint whose parent is <b>GD Demo Character</b> and set it as your game mode's <span class="ui">Default Pawn Class</span>. Hand, inventory, look and movement are already wired. For a character you already have, follow these steps.</p>
+
+<h3>Before you start</h3>
+<p>Your project must use Enhanced Input. In <span class="ui">Project Settings › Engine › Input › Default Classes</span>, set <span class="ui">Default Player Input Class</span> to <code>EnhancedPlayerInput</code> and <span class="ui">Default Input Component Class</span> to <code>EnhancedInputComponent</code> (or your own subclasses of them). New UE5 templates already do this.</p>
+
+<ol class="steps">
+<li>
+  <p><b>Add the components.</b> Add <b>GD Hand</b> to your character. For pickups and keys, also add <b>GD Inventory</b> (or use your own inventory, see <a href="#locks">Locks, keys, inventory</a>). For multiplayer, the character must replicate (characters do by default).</p>
+</li>
+<li>
+  <p><b>Bind the hand's input.</b> The hand installs its own mapping context and actions.</p>
+<pre class="flow"><code>[Event Restarted]
+  └─ Exec ─▶ [Branch]   Condition ◀─ [Is Locally Controlled]
+               └─ True ─▶ [Bind Input]   Target ◀─ GD Hand
+                            └─ Input (Input Component) ◀─ [Get Component by Class]
+                                                            Component Class: EnhancedInputComponent</code></pre>
+  <p>Event Restarted runs again after a respawn, so input survives death and possession.</p>
+</li>
+<li>
+  <p><b>Route look through the hand.</b> In your existing look event, put <b>Process Look Input</b> between the action value and the controller. Heavy objects slow the view, and while inspecting, the hand takes the input to turn the object.</p>
+<pre class="flow"><code>[IA_Look]
+  ├─ Triggered ───────────────▶ [Process Look Input]   Target ◀─ GD Hand
+  └─ Action Value (Vector 2D) ─▶  Delta (Vector 2D)
+                                  Return Value (split)
+                                    ├─ X ─▶ [Add Controller Yaw Input]     Val
+                                    └─ Y ─▶ [Add Controller Pitch Input]   Val
+
+Exec: Process Look Input ─▶ Add Controller Yaw Input ─▶ Add Controller Pitch Input</code></pre>
+  <div class="callout warn"><p>Remove the old connection from the action value to the controller, so each axis reaches the controller once. Keep your game's pitch sign and sensitivity.</p></div>
+</li>
+<li>
+  <p><b>Scale walk speed by weight.</b> Wherever you set <span class="ui">Character Movement › Max Walk Speed</span>, multiply your base walk (or sprint) speed by <b>Get Carry Speed Multiplier</b>. Updating it every tick is fine. In multiplayer, do this on both the owning client and the server (under high latency, mutating Max Walk Speed in Tick can cause small movement corrections; a custom saved move avoids them).</p>
+<pre class="flow"><code>[Event Tick]
+  └─ Exec ─▶ [Set Max Walk Speed]   Target ◀─ Character Movement
+               └─ Max Walk Speed ◀─ [Multiply (Float)]
+                                      ├─ A ◀─ Base Walk Speed (your variable)
+                                      └─ B ◀─ [Get Carry Speed Multiplier]  Target ◀─ GD Hand</code></pre>
+</li>
+<li>
+  <p><b>Test.</b> Place a <b>GD Physics Prop</b> next to the Player Start. Press Play, look at it from within 2.5 m and hold <kbd>E</kbd>. The crosshair dot brightens over anything the hand can use. While holding, hold <kbd>R</kbd> and move the mouse to turn the prop.</p>
+</li>
+</ol>
+<div class="callout info"><p>Want different keys? See <a href="#input">Controls &amp; input</a>. If <kbd>E</kbd> does nothing, see <a href="#troubleshooting">Troubleshooting</a>.</p></div>
+</section>
+
+<!-- ===================================================== -->
+<section id="setup-cpp">
+<h2>Add it to a C++ character</h2>
+<p>Add <code>"GrabAndDrag"</code> to your module's dependencies, then make the same four connections. <code>GDDemoCharacter.cpp</code> in the plugin marks them as <i>step 1–4</i>.</p>
+<pre><code><span class="c">// MyGame.Build.cs</span>
+PublicDependencyModuleNames.AddRange(new string[] { <span class="k">"EnhancedInput"</span>, <span class="k">"GrabAndDrag"</span> });
+
+<span class="c">// MyCharacter.h</span>
+UPROPERTY(VisibleAnywhere) TObjectPtr&lt;class UGDHandComponent&gt; Hand;
+
+<span class="c">// MyCharacter.cpp</span>
+#include "GDHandComponent.h"
+
+AMyCharacter::AMyCharacter()
+{
+    Hand = CreateDefaultSubobject&lt;UGDHandComponent&gt;(TEXT("Hand"));     <span class="c">// step 1</span>
+}
+
+void AMyCharacter::SetupPlayerInputComponent(UInputComponent* Input)
+{
+    Super::SetupPlayerInputComponent(Input);
+    Hand-&gt;BindInput(Input);                                          <span class="c">// step 2</span>
+}
+
+void AMyCharacter::Look(const FInputActionValue&amp; Value)
+{
+    const FVector2D Look = Hand-&gt;ProcessLookInput(Value.Get&lt;FVector2D&gt;()); <span class="c">// step 3</span>
+    AddControllerYawInput(Look.X);
+    AddControllerPitchInput(-Look.Y);  <span class="c">// keep your own pitch sign</span>
+}
+
+void AMyCharacter::Tick(float DeltaSeconds)
+{
+    Super::Tick(DeltaSeconds);
+    GetCharacterMovement()-&gt;MaxWalkSpeed = BaseWalkSpeed * Hand-&gt;GetCarrySpeedMultiplier(); <span class="c">// step 4</span>
+}</code></pre>
+<h3>View source</h3>
+<p><code>ViewSource</code> on the hand sets where it aims from:</p>
+<table>
+<thead><tr><th>Value</th><th>Use it for</th></tr></thead>
+<tbody>
+<tr><td>Pawn Eyes (default)</td><td>First person. Ignores camera shake and head bob.</td></tr>
+<tr><td>Camera Component</td><td>Third person. The ray starts level with the pawn, so reach is measured from the body.</td></tr>
+<tr><td>Player Camera</td><td>Aims from the final camera, shakes included.</td></tr>
+</tbody></table>
+<p>For anything else, override <code>GetHandView</code> in C++.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="input">
+<h2>Controls &amp; input</h2>
+<p>Default mapping context: <code>IMC_GD_Default</code>, with the actions in <code>/GrabAndDrag/Input</code>.</p>
+<table>
+<thead><tr><th>Action</th><th>Keyboard &amp; mouse</th><th>Gamepad</th></tr></thead>
+<tbody>
+<tr><td>Interact (hold)</td><td><kbd>LMB</kbd> or <kbd>E</kbd></td><td>Right trigger</td></tr>
+<tr><td>Throw</td><td><kbd>RMB</kbd></td><td>Right shoulder</td></tr>
+<tr><td>Inspect (hold, then look; wheel/D-pad rolls)</td><td><kbd>R</kbd></td><td>Left shoulder</td></tr>
+<tr><td>Push / pull distance</td><td>Mouse wheel</td><td>D-pad up / down</td></tr>
+<tr><td>Reset rotation</td><td><kbd>T</kbd></td><td>Right stick click</td></tr>
+<tr><td>Inventory (sample)</td><td><kbd>Tab</kbd></td><td>Y / Triangle</td></tr>
+</tbody></table>
+<div class="callout warn"><p><b>Shooters and games that use LMB / Right Trigger to fire:</b> <code>IMC_GD_Default</code> binds Interact to LMB and Right Trigger (and Throw to RMB) at priority 1, which consumes those inputs from lower-priority contexts. Either duplicate <code>DA_GD_DefaultSettings</code> and <code>IMC_GD_Default</code> and bind Interact to <kbd>E</kbd> / face button only, or keep your weapon context at a higher priority and gate firing on <code>CanUseWeapon()</code>.</p></div>
+<h3>Remap the controls</h3>
+<ol>
+<li>Duplicate <code>/GrabAndDrag/Settings/DA_GD_DefaultSettings</code> into your own content folder.</li>
+<li>Assign the copy to <span class="ui">GD Hand › Settings</span>.</li>
+<li>Point its <span class="ui">Input</span> fields at your own actions and mapping context.</li>
+</ol>
+<p><b>Bind Input</b> installs the context and handles hold or toggle, charged throws and input cancellation. If your game handles input itself, skip Bind Input and call the hand's functions (<code>BeginInteraction</code>, <code>Release</code>, <code>Throw</code>, <code>SetInspectionHeld</code>, <code>AdjustDistance</code>…) from your own events.</p>
+<h3>Options</h3>
+<ul>
+<li><b>Toggle To Hold</b>: press once to grab, again to let go. Good for accessibility.</li>
+<li><b>Charged Throw</b>: hold throw to charge, release to throw. A tap throws at <code>MinThrowFraction</code>, a full charge (<code>ThrowChargeSeconds</code>) at full strength. <code>GetThrowCharge</code> feeds a UI meter.</li>
+<li>From code or Blueprint: <code>ThrowWithStrength(0–1)</code> and <code>ResetHeldRotation</code>.</li>
+</ul>
+</section>
+
+<!-- ===================================================== -->
+<section id="modes">
+<h2>Grab, drag, constrained</h2>
+<p>When the player interacts, the hand picks one of three modes:</p>
+<table>
+<thead><tr><th>Mode</th><th>When</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td><b>Grab</b></td><td>Light props (20 kg or less), or forced with Handling Policy = Grab</td><td>Held by a physics handle in front of the camera. Inspect, rotate, throw. No slowdown.</td></tr>
+<tr><td><b>Drag</b></td><td>Props over 20 kg, any ragdoll, or forced with Handling Policy = Drag</td><td>A capped force at the exact point you grabbed. Gravity and momentum stay. Look and walk speed slow down with weight.</td></tr>
+<tr><td><b>Constrained</b></td><td>Doors, drawers, lids, levers, valves, buttons, or any body on a physics constraint</td><td>The same pull, but the joint decides where it can go. No throw or inspect.</td></tr>
+</tbody></table>
+<p><code>AutoDragMass</code> (20 kg) is the switch point. It is <b>not</b> a maximum: anything can be dragged, and Handling Policy = Grab picks up anything regardless of mass.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="weight">
+<h2>Weight</h2>
+<p>While dragging, look speed and walk speed scale with the square root of the mass relative to <code>ReferenceMass</code> (20 kg), down to a floor. Physics always uses the real mass. These multipliers only shape how it feels.</p>
+<table class="weight-table">
+<thead><tr><th>Mass</th><th>Mode</th><th>Look speed</th><th>Walk speed</th></tr></thead>
+<tbody>
+<tr><td>2 kg</td><td>Grab</td><td>100%</td><td>100%</td></tr>
+<tr><td>20 kg</td><td>Grab</td><td>100%</td><td>100%</td></tr>
+<tr><td>40 kg</td><td>Drag</td><td>71%</td><td>71%</td></tr>
+<tr><td>80 kg</td><td>Drag</td><td>50%</td><td>50%</td></tr>
+<tr><td>120 kg</td><td>Drag</td><td>41%</td><td>41%</td></tr>
+<tr><td>300 kg</td><td>Drag</td><td>30% (floor)</td><td>26%</td></tr>
+</tbody></table>
+<ul>
+<li><b>Ragdolls</b> count every simulated body of the skeleton, not just the limb you hold.</li>
+<li><b>Pull force</b> is capped in newtons (<code>MaxDragForce</code>, 700 N), so heavier things accelerate less under the same pull.</li>
+<li><b>No levitation:</b> upward pull on a dragged body is capped at 35% of its weight (<code>MaxLiftWeightFraction</code>), so looking up can't lift a body off the floor.</li>
+<li><b>Felt weight only:</b> <code>WeightOverrideKg</code> on a GD Interactable changes the felt weight only. <code>WeightInfluence</code> = 0 in the settings turns the slowdown off entirely.</li>
+</ul>
+</section>
+
+<!-- ===================================================== -->
+<section id="props">
+<h2>Props</h2>
+<p>Any simulating physics body can be grabbed. You don't need a special actor. Two helpers:</p>
+<ul>
+<li><b>GD Physics Prop</b>: a ready-made actor (mesh, interactable, physics audio, replicated movement). Swap in your mesh.</li>
+<li><b>GD Interactable</b>: add it to any actor to tune how the hand treats it.</li>
+</ul>
+<h3>GD Interactable</h3>
+<table>
+<thead><tr><th>Property</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>HandlingPolicy</code></td><td>Automatic</td><td>Automatic, Grab or Drag. See <a href="#modes">modes</a>.</td></tr>
+<tr><td><code>Kind</code></td><td>Physics</td><td>Physics, Constrained (body on another actor's joint), Inventory (a pickup), Use (pressed, fires <code>OnUsed</code>).</td></tr>
+<tr><td><code>DisplayName</code></td><td>—</td><td>Name in the prompt and debug text.</td></tr>
+<tr><td><code>WeightOverrideKg</code></td><td>0</td><td>Felt weight. 0 uses the real mass.</td></tr>
+<tr><td><code>bAllowThrow</code>, <code>bAllowRotation</code></td><td>true</td><td>Turn off throwing or inspecting for this object.</td></tr>
+<tr><td><code>CarrySpeedMultiplier</code></td><td>1</td><td>Extra walk-speed factor while holding it.</td></tr>
+<tr><td><code>bEnabled</code></td><td>true</td><td>Switch interaction on or off (set on the server; replicates).</td></tr>
+<tr><td><code>BodyComponentName</code></td><td>—</td><td>Which primitive it speaks for when the root isn't the body.</td></tr>
+<tr><td><code>bCoversAllBodies</code></td><td>false</td><td>Speaks for every primitive of the actor (chains, multi-part props).</td></tr>
+<tr><td><code>Item</code></td><td>—</td><td>What a pickup gives when <code>Kind</code> = Inventory.</td></tr>
+</tbody></table>
+<p>Events on the interactable: <code>OnGrabbed</code>, <code>OnReleased</code>, <code>OnUsed</code>. They fire where the hand runs (the server, or single player).</p>
+<div class="callout tip"><p>Small objects are easy to target: when the center ray misses, a 6 cm sphere (<code>FocusAssistRadius</code>) still finds them, but never through a wall.</p></div>
+</section>
+
+<!-- ===================================================== -->
+<section id="ragdolls">
+<h2>Ragdolls</h2>
+<p>A simulating skeletal mesh is dragged by default (unless its GD Interactable forces Grab). The bone you grab gets the force, and the physics asset's joints pass it to the rest of the body.</p>
+<ul>
+<li>The plugin never starts the ragdoll or changes your Animation Blueprint. Start physics in your game (on death, for example), then the body is grabbable.</li>
+<li>The mesh must block the hand's trace channel (Visibility by default), and the capsule must not get in the way. The engine's <code>Ragdoll</code> collision profile <b>ignores Visibility</b>, so set the mesh to block it or use your own profile.</li>
+</ul>
+<h3>Ragdolls in co-op</h3>
+<ol>
+<li>Enable <span class="ui">Replicates</span> on the actor that owns the body.</li>
+<li>Add <b>GD Replicated Ragdoll</b> and <b>GD Interactable</b>. Set the interactable's <code>BodyComponentName</code> to the skeletal mesh. With several skeletal meshes, also set <code>MeshComponentName</code> on GD Replicated Ragdoll.</li>
+<li>Start skeletal physics <b>on the server</b>. Clients follow the server's pose. <code>ClientSmoothing</code> (18) sets how quickly.</li>
+</ol>
+</section>
+
+<!-- ===================================================== -->
+<section id="doors">
+<h2>Doors, drawers, lids</h2>
+<p>Place <b>GD Door</b>, <b>GD Drawer</b> or <b>GD Lid</b> and replace the placeholder cube with your mesh (with collision). Doors hinge on the joint's local Z, drawers slide on local X, lids hinge along their back edge.</p>
+<div class="callout warn"><p>Keep the actor and the Joint component unscaled. Scale the mesh. Move the Joint to the hinge.</p></div>
+<h3>How the player uses them</h3>
+<ul>
+<li><b>Doors:</b> grab and keep looking around without locking the camera. Turning your view swings the door, looking up pushes it, looking down pulls it. When a held door swings toward you, the character steps back automatically to make room.</li>
+<li><b>Drawers:</b> pull back or push forward. Looking steeply down at a low drawer still works.</li>
+<li><b>Lids, hatches, trapdoors:</b> grab the front edge and look up. Any hinge axis works: rotate the Joint component.</li>
+<li>Walking out of reach lets go.</li>
+</ul>
+<h3>Properties</h3>
+<p>Table shows base <code>AGDConstrainedActor</code> defaults; presets override individual fields (for example, <b>GD Lid</b> uses 110°, <b>GD Drawer</b> and <b>GD Lever</b> use damping 2.0, and <b>GD Push Button</b> uses 1.5 cm travel with auto-close).</p>
+<table>
+<thead><tr><th>Property</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>HingeLimitDegrees</code></td><td>100°</td><td>How far a hinge opens.</td></tr>
+<tr><td><code>SliderTravel</code></td><td>60 cm</td><td>How far a drawer slides.</td></tr>
+<tr><td><code>bOpenReversed</code></td><td>false</td><td>Opens the other way.</td></tr>
+<tr><td><code>bSwingBothWays</code></td><td>false</td><td>Swing door: opens both ways. Put the hinge at the leaf's center line.</td></tr>
+<tr><td><code>MotionDamping</code></td><td>1.5</td><td>How quickly it stops swinging.</td></tr>
+<tr><td><code>bAutoClose</code></td><td>false</td><td>Springs back closed when released (<code>AutoCloseDelay</code>, <code>AutoCloseStrength</code> 25, <code>AutoCloseDamping</code> 2).</td></tr>
+<tr><td><code>bLatch</code></td><td>false</td><td>Catches shut when it returns to closed, until grabbed again.</td></tr>
+<tr><td><code>SlamSpeed</code></td><td>1.5</td><td>Closing faster than this (full swings per second) fires <code>OnSlammed</code>.</td></tr>
+<tr><td><code>ClientSmoothing</code></td><td>18</td><td>How quickly clients follow the server's pose.</td></tr>
+</tbody></table>
+<h3>Open amount &amp; events</h3>
+<p><code>GetOpenAmount()</code> is 0 when closed and 1 at the limit. <code>IsClosed()</code> and <code>IsFullyOpen()</code> use <code>ClosedThreshold</code> (0.03) and <code>FullyOpenThreshold</code> (0.97). All mechanism events fire <b>on every machine</b> in multiplayer, so they can drive lights, sounds or other actors directly:</p>
+<table>
+<thead><tr><th>Event</th><th>Fires when</th></tr></thead>
+<tbody>
+<tr><td><code>OnOpened</code></td><td>It leaves the closed position.</td></tr>
+<tr><td><code>OnClosed</code></td><td>It comes back to closed.</td></tr>
+<tr><td><code>OnFullyOpened</code></td><td>It reaches the limit.</td></tr>
+<tr><td><code>OnOpenAmountChanged</code></td><td>The open amount moves by more than half a percent.</td></tr>
+<tr><td><code>OnSlammed</code></td><td>It closes fast. Passes the speed, for a bang or camera shake.</td></tr>
+<tr><td><code>OnRattled</code></td><td>Someone grabbed it while locked, without the key.</td></tr>
+</tbody></table>
+<p>A door owned by another actor? Put a GD Interactable on that body with <code>Kind</code> = Constrained.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="locks">
+<h2>Locks, keys, inventory</h2>
+<h3>Locked doors</h3>
+<p>Tick <code>bLocked</code> (under <span class="ui">Lock</span>) and set <code>RequiredKey</code>. A locked door, drawer or lid can still be grabbed, but only gives <code>LockedPlayDegrees</code> (3°), so a tug shows it's locked and fires <code>OnRattled</code>. If the player carries the key, grabbing it unlocks it directly without a separate "use key" prompt. <code>bConsumeKey</code> removes the key on use. <code>LockedDisplayName</code> replaces the name while locked.</p>
+<p>From Blueprint: <code>SetLocked</code>, <code>IsLocked</code>, <code>TryUnlock</code> (call on the server; the lock replicates).</p>
+<h3>Item holders</h3>
+<p>Pickups and locks talk to an <b>item holder</b>: anything implementing the <code>GD Item Holder</code> interface. The hand looks for one on the pawn, its components, the player state, then the controller. Override <code>GetItemHolder</code> in C++ to point elsewhere.</p>
+<table>
+<thead><tr><th>Function</th><th>Return</th></tr></thead>
+<tbody>
+<tr><td><code>CanReceiveItem</code></td><td>false shows "Inventory full" and leaves the pickup in the world.</td></tr>
+<tr><td><code>ReceiveItem</code></td><td>true if the item was taken.</td></tr>
+<tr><td><code>GetItemCount</code></td><td>How many of an item id the player carries. Locks check this.</td></tr>
+<tr><td><code>ConsumeItem</code></td><td>Remove items (used by <code>bConsumeKey</code>).</td></tr>
+</tbody></table>
+<ul>
+<li><b>Use the sample:</b> add <b>GD Inventory</b> to the pawn. It stacks, has a capacity (24), replicates to its owner and offers <code>GetEntries</code> / <code>Restore</code> for saving.</li>
+<li><b>Use your own:</b> implement the four functions on whatever already holds your items, in Blueprint or C++.</li>
+</ul>
+<p>Pickups: <b>GD Inventory Pickup</b>, or any actor with a GD Interactable set to <code>Kind</code> = Inventory and an <code>Item</code>.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="mechanisms">
+<h2>Levers, valves, buttons</h2>
+<p>Presets of <b>GD Constrained Actor</b> with placeholder meshes. Each faces the player along actor +X.</p>
+<table>
+<thead><tr><th>Actor</th><th>How the player uses it</th><th>Events</th></tr></thead>
+<tbody>
+<tr><td>GD Lever</td><td>Grab the handle and look down to pull it through 90°. Released, it snaps to the nearer end (<code>bSnapToEnds</code>), so it's always on or off.</td><td><code>OnFullyOpened</code> = on<br><code>OnClosed</code> = off</td></tr>
+<tr><td>GD Valve</td><td>Grab the rim and move your view in circles. <code>MaxTurns</code> (2) to open fully, 0 for endless. <code>GetTurnDegrees</code> replicates.</td><td><code>OnFullyOpened</code>, <code>OnClosed</code>, <code>OnOpenAmountChanged</code></td></tr>
+<tr><td>GD Push Button</td><td>Press interact: it travels in and springs back (<code>bPressToUse</code> + auto-close).</td><td><code>OnFullyOpened</code> = pressed</td></tr>
+</tbody></table>
+<p>The same flags work on any constrained actor. Lids, levers and valves amplify view motion with <code>HingeViewGain</code> (1.8) so they don't need big mouse sweeps.</p>
+<div class="callout tip"><p>Wire a puzzle without code: bind the lever's <code>OnFullyOpened</code> to turn on a light, or a valve's <code>OnOpenAmountChanged</code> to raise a gate by the same amount. In multiplayer these events fire on every machine, so put server-authoritative gameplay changes behind <b>Switch Has Authority</b>.</p></div>
+</section>
+
+<!-- ===================================================== -->
+<section id="rope">
+<h2>Rope</h2>
+<p>Place <b>GD Rope</b>. It hangs straight down from the actor and is built from physics segments at play (the editor shows a straight preview). Grab it anywhere to pull, lift or swing it. It uses the physics handle rather than drag forces, and the held segment turns freely so the rope doesn't twist with your view. Pull too far and you let go.</p>
+<table>
+<thead><tr><th>Property</th><th>Default</th></tr></thead>
+<tbody>
+<tr><td><code>SegmentCount</code> × <code>SegmentLength</code></td><td>12 × 15 cm</td></tr>
+<tr><td><code>Radius</code></td><td>1.5 cm</td></tr>
+<tr><td><code>SegmentMass</code></td><td>0.4 kg</td></tr>
+<tr><td><code>JointBend</code> (bend limit; lower is stiffer)</td><td>35°</td></tr>
+<tr><td><code>Damping</code></td><td>0.6</td></tr>
+<tr><td><code>SegmentMesh</code>, <code>Material</code></td><td>Mesh and material for each segment</td></tr>
+</tbody></table>
+<p>One player holds a rope at a time. In co-op the server simulates it and clients see smoothed segment poses. <code>GetEndLocation</code> gives the lowest point.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="detach">
+<h2>Detach on pull</h2>
+<p>Add <b>GD Detach On Pull</b> to a physics prop with a GD Interactable (for example, a nailed board or mounted prop). It stays pinned where placed, with a small amount of give (<code>PlayDegrees</code>, 2°). Pull past <code>PullDistance</code> (35 cm) for <code>PullSeconds</code> (0.3 s) and it detaches directly into your hand; a light tug won't break it free.</p>
+<p><code>Detach()</code> frees it from code. <code>OnDetached</code> fires on every machine. Set <code>PullSeconds</code> to 0 to break the moment the distance is reached.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="slots">
+<h2>Slots</h2>
+<p>Add <b>GD Slot</b> where an object belongs: a fuse box, a crank socket, a pedestal. Its transform is where the object goes. Release a matching object within <code>SnapRadius</code> (25 cm) and it eases in over <code>SnapSeconds</code> (0.15 s) and locks there.</p>
+<ul>
+<li><code>AcceptedName</code> matches an actor tag or an item id (empty accepts any). The object always needs an enabled <b>GD Interactable</b>.</li>
+<li><code>HeldSnapFraction</code> (0.4): a held object also snaps when it reaches the inner 40% of the radius. Set 0 if players must let go to insert it.</li>
+<li><code>Place()</code> fills it from code. <code>OnPlaced</code> fires on every machine. For co-op, put the slot on a replicated actor.</li>
+</ul>
+</section>
+
+<!-- ===================================================== -->
+<section id="audio">
+<h2>Sound &amp; rumble</h2>
+<p><b>GD Physics Audio</b> plays impact, scrape, movement and mechanism sounds for any physics actor (every GD actor includes one by default). It reads from its assigned <b>GD Physics Audio Set</b> data asset, or falls back to the project default for its role in <span class="ui">Project Settings › Plugins › Grab &amp; Drag › Audio</span>.</p>
+<p>Four deliberately quiet example sets ship as the defaults in <code>/GrabAndDrag/Audio</code>: Prop, Door, Drawer and Mechanism. Duplicate one to make your own, or clear a default to keep that role silent.</p>
+<table>
+<thead><tr><th>Entry</th><th>Plays</th></tr></thead>
+<tbody>
+<tr><td>Impact Sounds, Surface Impact Sounds</td><td>On hits above <code>MinImpactSpeed</code>, louder up to <code>FullImpactSpeed</code>, chosen by the other body's physical material.</td></tr>
+<tr><td>Scrape Sounds</td><td>While a held body slides on a surface, one every <code>ScrapeSoundInterval</code> cm.</td></tr>
+<tr><td>Move Sounds</td><td>While a door, drawer, lid, lever or valve moves, one every <code>MoveSoundInterval</code> of its range.</td></tr>
+<tr><td>Scrape Loop, Move Loop</td><td>Optional looping clips whose volume scales with speed.</td></tr>
+<tr><td>Opened Sounds, Closed Sounds, Slam Sounds, Fully Open Sounds, Rattle Sounds</td><td>On the matching mechanism event. A slam replaces the close sound.</td></tr>
+<tr><td>Detach Sounds</td><td>When a pinned prop tears free.</td></tr>
+</tbody></table>
+<p>Movement sounds are short one-shots triggered by distance traveled, each a random variation with speed-driven volume and pitch, so slow motion doesn't sound like a repetitive loop. <code>OnImpact</code> (body, speed, surface) fires for every audible hit, even if the sound set has no impact clips assigned, for particles or AI noise.</p>
+<h3>Rumble</h3>
+<p>In the hand's settings under <span class="ui">Feedback</span>: <code>GrabRumble</code> 0.3, <code>ThrowRumble</code> 0.5, <code>LockedRumble</code> 0.6 and <code>DragRumble</code> 0.2 (continuous vibration scaled by weight and movement speed). 0 turns one off. Rumble plays for the local player only.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="ui">
+<h2>Crosshair &amp; UI</h2>
+<p>The hand adds <b>GD Crosshair Widget</b> to the local player's screen: a small dot that brightens and grows over anything the hand can use. Prompt text is hidden by default, and the widget hides itself during cutscenes or when another view target is active.</p>
+<h3>Build your own icons</h3>
+<p>The hand tells your UI what it's doing:</p>
+<table>
+<thead><tr><th>Function</th><th>Values</th></tr></thead>
+<tbody>
+<tr><td><code>GetHandState</code></td><td>Disabled, Idle, Focused, Holding, Dragging, Inspecting, InventoryOpen</td></tr>
+<tr><td><code>GetFocusAction</code></td><td>None, Grab, Drag, Use, Pickup (a locked door reports Drag; grabbing it rattles or unlocks it)</td></tr>
+<tr><td><code>GetPrompt</code>, <code>GetInputKeyText</code></td><td>Built-in prompt text using the last active input device, e.g. "E - Hold to grab: Crate"</td></tr>
+<tr><td><code>OnFocusChanged</code>, <code>OnReleased</code></td><td>Events on the hand</td></tr>
+</tbody></table>
+<p>To restyle, make a Widget Blueprint whose parent is <b>GD Crosshair Widget</b> (<code>UGDCrosshairWidget</code>) and handle <code>OnHandStateChanged</code> and <code>OnFocusActionChanged</code>, e.g. to swap a hand icon for a pickup icon. Name an Image <code>Crosshair</code> to keep the built-in dot. Assign it in the settings under <span class="ui">UI › Crosshair Widget Class</span>, or clear that field and build your UI from scratch.</p>
+<h3>Focus highlight</h3>
+<p>Settings › <span class="ui">UI › Focus Highlight</span>: <b>None</b> (default; crosshair dot only), <b>Overlay</b> (layers <code>M_GD_FocusOverlay</code>, a faint warm rim, or your own material) or <b>Custom Depth</b> (stencil <code>FocusStencilValue</code> 252 for your own outline post-process).</p>
+<p><b>GD Interaction HUD</b> (<code>AGDInteractionHUD</code>) is a sample HUD that lists the sample inventory.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="multiplayer">
+<h2>Multiplayer</h2>
+<p>Grab &amp; Drag supports <b>listen servers</b>: one player hosts, others join. Dedicated servers are not supported in this version.</p>
+<ul>
+<li><b>The server runs every hand:</b> handles, drag forces, door pulls, throws, pickups and locks. It checks each grab against its own view of the player: in reach, nothing in the way.</li>
+<li><b>The owning client</b> finds focus, draws the crosshair, applies the look and walk slowdown and sends actions to the server. On a client, <code>BeginInteraction</code> returns true when the request is sent, and <code>IsHolding</code> turns true one round trip later.</li>
+<li><b>Replicated:</b> what each hand holds, who holds which object (one hand per object), <code>bEnabled</code>, lock state, door and drawer poses, rope segments, ragdoll poses, slot contents, the sample inventory (owner only).</li>
+<li><b>Doors and drawers</b> simulate on the server only. Clients interpolate the replicated pose rather than running a local simulation.</li>
+<li><b>Placed physics objects:</b> plain Static Mesh Actors don't replicate by default, so each player would push a private copy. The server switches on movement replication for movable actors that simulate physics (<span class="ui">Project Settings › Plugins › Grab &amp; Drag › Multiplayer › Auto Replicate Physics Actors</span>, on by default). Ragdolls are left alone; use <b>GD Replicated Ragdoll</b> for those.</li>
+<li><b>Physics replication mode:</b> props use the engine's Default mode. If your project enables Physics Prediction, you can switch actors to Predictive Interpolation per actor.</li>
+<li><b>Events:</b> mechanism, slot and detach events fire on every machine. Interactable events (<code>OnUsed</code>, <code>OnGrabbed</code>, <code>OnReleased</code>) fire on the server.</li>
+</ul>
+<p>Held props ignore collision with their holder only, so other players can still bump them. Held doors and drawers keep colliding with the holder.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="settings">
+<h2>Settings</h2>
+<p>All hand tuning lives in one data asset (<code>GD Settings</code>). The default is <code>DA_GD_DefaultSettings</code>. Duplicate it to change anything, and assign it before <b>Bind Input</b>. Units are cm, kg, seconds and newtons. An invalid asset falls back to defaults and logs to <code>LogGrabAndDrag</code>.</p>
+<table>
+<thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="3"><b>Interaction</b></td></tr>
+<tr><td><code>Reach</code></td><td>250 cm</td><td>How far the hand reaches.</td></tr>
+<tr><td><code>MinHoldDistance</code> / <code>MaxHoldDistance</code></td><td>65 / 220 cm</td><td>Range of the distance input.</td></tr>
+<tr><td><code>DistanceStep</code></td><td>15 cm</td><td>One wheel notch.</td></tr>
+<tr><td><code>AutoDragMass</code></td><td>20 kg</td><td>Heavier props drag instead of lifting.</td></tr>
+<tr><td><code>FocusAssistRadius</code></td><td>6 cm</td><td>Helps target small objects. 0 turns it off.</td></tr>
+<tr><td><code>TraceChannel</code></td><td>Visibility</td><td>What the hand traces against. Grabbable bodies must block it.</td></tr>
+<tr class="group"><td colspan="3"><b>Grab</b></td></tr>
+<tr><td><code>LinearStiffness</code> / <code>LinearDamping</code></td><td>1800 / 120</td><td>How tightly a held prop follows.</td></tr>
+<tr><td><code>AngularStiffness</code> / <code>AngularDamping</code></td><td>1400 / 100</td><td>How tightly it keeps its rotation.</td></tr>
+<tr><td><code>MaxStretch</code></td><td>100 cm</td><td>Stuck further than this from the hand…</td></tr>
+<tr><td><code>BreakGraceSeconds</code></td><td>0.35 s</td><td>…for this long, and it's released.</td></tr>
+<tr><td><code>TargetSpeed</code></td><td>650 cm/s</td><td>Maximum speed the held target moves toward your view.</td></tr>
+<tr><td><code>ThrowImpulse</code> / <code>MaxThrowSpeed</code></td><td>18000 / 1100 cm/s</td><td>Throw strength and its cap.</td></tr>
+<tr class="group"><td colspan="3"><b>Control, doors &amp; hinges</b></td></tr>
+<tr><td><code>RotationDegreesPerUnit</code></td><td>3 deg</td><td>Degrees a held object turns per unit of look input while inspecting.</td></tr>
+<tr><td><code>DragUnitsPerUnit</code></td><td>4 cm</td><td>Distance the drag target shifts per unit of look input on linear sliders.</td></tr>
+<tr><td><code>HingeDepthPerDegree</code></td><td>6 cm/deg</td><td>Door push/pull per degree of looking up/down.</td></tr>
+<tr><td><code>HingeMaxLead</code></td><td>35 cm</td><td>How far the hand may lead a door.</td></tr>
+<tr><td><code>HingeViewGain</code></td><td>1.8</td><td>Lids, levers, valves: motion per view movement.</td></tr>
+<tr class="group"><td colspan="3"><b>Drag &amp; weight</b></td></tr>
+<tr><td><code>ReferenceMass</code></td><td>20 kg</td><td>Baseline mass where drag look and walk speed stay at 100%.</td></tr>
+<tr><td><code>WeightInfluence</code></td><td>1</td><td>0 ignores weight for controls, 1 gives the full effect.</td></tr>
+<tr><td><code>MinLookMultiplier</code> / <code>MinMoveMultiplier</code></td><td>0.3 / 0.25</td><td>Slowest view and walk speed.</td></tr>
+<tr><td><code>DragStiffness</code> / <code>DragDamping</code></td><td>1200 / 180</td><td>How hard the drag pulls toward the hand.</td></tr>
+<tr><td><code>MaxDragForce</code></td><td>700 N</td><td>Strongest pull.</td></tr>
+<tr><td><code>MaxLiftWeightFraction</code></td><td>0.35</td><td>Upward pull limit, as a share of body weight.</td></tr>
+<tr><td><code>DragTargetSpeed</code></td><td>280 cm/s</td><td>Maximum speed the drag target moves toward your view.</td></tr>
+<tr class="group"><td colspan="3"><b>Input, feedback, UI</b></td></tr>
+<tr><td><code>InputMappingContext</code> + actions</td><td>IMC_GD_Default</td><td>See <a href="#input">Controls</a>.</td></tr>
+<tr><td><code>bToggleToHold</code>, <code>bChargedThrow</code></td><td>off</td><td>Input options.</td></tr>
+<tr><td>Rumble values</td><td>0.2–0.6</td><td>See <a href="#audio">Rumble</a>.</td></tr>
+<tr><td><code>CrosshairWidgetClass</code>, <code>FocusHighlight</code></td><td>built-in, None</td><td>See <a href="#ui">Crosshair &amp; UI</a>.</td></tr>
+</tbody></table>
+</section>
+
+<!-- ===================================================== -->
+<section id="api">
+<h2>Blueprint reference</h2>
+<h3>GD Hand</h3>
+<table>
+<thead><tr><th>Function</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><code>BindInput</code></td><td>Installs the mapping context and binds every action.</td></tr>
+<tr><td><code>ProcessLookInput</code></td><td>Returns the look delta to apply after weight and inspection.</td></tr>
+<tr><td><code>GetCarrySpeedMultiplier</code></td><td>Multiply your walk speed by this.</td></tr>
+<tr><td><code>GetLookSensitivityMultiplier</code></td><td>The current look factor, if you apply it yourself.</td></tr>
+<tr><td><code>BeginInteraction</code> / <code>Release</code></td><td>Grab or use what's in focus / let go.</td></tr>
+<tr><td><code>Throw</code>, <code>ThrowWithStrength</code></td><td>Throw the held prop (0–1 strength).</td></tr>
+<tr><td><code>SetInspectionHeld</code>, <code>RotateHeldObject</code>, <code>ResetHeldRotation</code></td><td>Inspect mode, manual rotation, restore pickup rotation.</td></tr>
+<tr><td><code>AdjustDistance</code></td><td>Push or pull the held object, in steps.</td></tr>
+<tr><td><code>ToggleInventory</code>, <code>IsInventoryVisible</code></td><td>Show/hide or query the sample inventory.</td></tr>
+<tr><td><code>IsHolding</code>, <code>IsDragging</code>, <code>IsConstrained</code>, <code>IsInspecting</code></td><td>State checks.</td></tr>
+<tr><td><code>GetHeldBody</code>, <code>GetHeldBone</code>, <code>GetHeldMass</code>, <code>GetFocusedBody</code></td><td>What the hand holds or sees.</td></tr>
+<tr><td><code>GetHandState</code>, <code>GetFocusAction</code>, <code>GetPrompt</code>, <code>GetInputKeyText</code>, <code>GetCrosshairWidget</code></td><td>UI state, prompt text and crosshair widget reference.</td></tr>
+<tr><td><code>GetThrowCharge</code>, <code>GetPullDistance</code></td><td>For meters.</td></tr>
+<tr><td><code>CanUseWeapon</code></td><td>False while the hand is busy. Gate your weapon on it.</td></tr>
+<tr><td><code>GetItemHolder</code>, <code>GetInventory</code></td><td>Where items go.</td></tr>
+<tr><td><code>GetDebugLevel</code>, <code>SetDebugLevel</code>, <code>GetDebugString</code></td><td>Debug view.</td></tr>
+</tbody></table>
+<p>Events: <code>OnFocusChanged</code>, <code>OnReleased</code>.</p>
+<h3>Mechanisms (door, drawer, lid, lever, valve, button)</h3>
+<p><code>GetOpenAmount</code>, <code>IsClosed</code>, <code>IsFullyOpen</code>, <code>IsLatched</code>, <code>GetTurnDegrees</code>, <code>SetLocked</code>, <code>IsLocked</code>, <code>TryUnlock</code>. Events: <code>OnOpened</code>, <code>OnClosed</code>, <code>OnFullyOpened</code>, <code>OnOpenAmountChanged</code>, <code>OnSlammed</code>, <code>OnRattled</code>.</p>
+<h3>Other components</h3>
+<table>
+<thead><tr><th>Component</th><th>Functions</th><th>Events</th></tr></thead>
+<tbody>
+<tr><td>GD Interactable</td><td><code>GetHolder</code></td><td><code>OnGrabbed</code>, <code>OnReleased</code>, <code>OnUsed</code></td></tr>
+<tr><td>GD Slot</td><td><code>Place</code>, <code>Accepts</code>, <code>GetPlaced</code></td><td><code>OnPlaced</code></td></tr>
+<tr><td>GD Detach On Pull</td><td><code>Detach</code>, <code>IsAttached</code></td><td><code>OnDetached</code></td></tr>
+<tr><td>GD Rope</td><td><code>GetEndLocation</code>, <code>GetSegment</code>, <code>GetSegmentNum</code></td><td>—</td></tr>
+<tr><td>GD Replicated Ragdoll</td><td><code>GetMesh</code>, <code>IsRagdollActive</code></td><td>—</td></tr>
+<tr><td>GD Physics Audio</td><td><code>IsHeld</code>, <code>GetAudio</code></td><td><code>OnImpact</code></td></tr>
+<tr><td>GD Inventory</td><td><code>TryAdd</code>, <code>TryRemove</code>, <code>Count</code>, <code>CanAdd</code>, <code>GetEntries</code>, <code>Restore</code></td><td><code>OnChanged</code></td></tr>
+</tbody></table>
+</section>
+
+<!-- ===================================================== -->
+<section id="debug">
+<h2>Debug mode</h2>
+<p>Console variable <code>GrabAndDrag.Debug</code>, or <code>SetDebugLevel</code> from Blueprint.</p>
+<ul>
+<li><b>1</b>: the prompt text under the crosshair, and a panel with state, focus, held body and bone, mode, mass, hold distance, look and walk multipliers, item holder and view source.</li>
+<li><b>2</b>: also draws in the world: hand target (green grab, orange drag), grab point (red), slider axis (cyan), hinge axis (magenta), drag force arrow (1 cm per 10 N), a mass/force/open-amount label and the focused body (yellow). Also works in Shipping builds (call <code>SetDebugLevel</code>; the console is off there).</li>
+</ul>
+<p>Automated tests: run <code>Automation RunTests GrabAndDrag</code> in the console. They cover grabbing, throwing, weight, focus, lids and open amount, hand states, doors, drawers, locks, item holders, inventory and settings. They don't judge feel; playtest that.</p>
+</section>
+
+<!-- ===================================================== -->
+<section id="troubleshooting">
+<h2>Troubleshooting</h2>
+<table>
+<thead><tr><th>You see</th><th>Check</th></tr></thead>
+<tbody>
+<tr><td>The demo works, but <kbd>E</kbd> does nothing on my character</td><td>Both Enhanced Input classes in Project Settings. Bind Input receives the local pawn's input component. No other mapping context uses <kbd>E</kbd> at a higher priority.</td></tr>
+<tr><td>A cube grabs, a ragdoll never gets focus</td><td>The physics asset has bodies, simulation is on, the mesh blocks the trace channel (the engine <code>Ragdoll</code> profile ignores Visibility), the capsule isn't in front of the bones.</td></tr>
+<tr><td>A door rattles or stops short</td><td>Its lock and latch first. Then the mesh's simple collision against the frame, floor and hinge. <code>GrabAndDrag.Debug 2</code> shows the grab point and hinge axis.</td></tr>
+<tr><td>Inspecting also turns the camera</td><td>Your old look connection still reaches the controller. Apply only the delta from Process Look Input.</td></tr>
+<tr><td>A prop moves on the host but not on the client</td><td>Start from GD Physics Prop. For custom actors: Replicates, Replicate Movement, and the simulating primitive is the root.</td></tr>
+<tr><td>A custom collision profile breaks grabbing</td><td>Set <code>TraceChannel</code> in the settings and make grabbable bodies block it. Set <code>ScrapeGroundChannel</code> on GD Physics Audio to a channel your floor blocks.</td></tr>
+<tr><td>Walking into light props sends them flying</td><td>Unreal's default <code>CharacterMovement</code> applies an unscaled <code>PushForceFactor</code> of 750,000 on capsule contact. Enable <code>bPushForceScaledToMass</code> and lower <code>PushForceFactor</code> (~200), <code>InitialPushForceFactor</code> (~100), <code>MaxTouchForce</code> (~250) and <code>RepulsionForce</code> (~0.5) on your character (already configured on <b>GD Demo Character</b>).</td></tr>
+</tbody></table>
+</section>
+
+<!-- ===================================================== -->
+<section id="limits">
+<h2>Limits</h2>
+<ul>
+<li>Multiplayer is listen-server only and expects an <code>ACharacter</code> pawn (Character Movement replicates the remote player's control rotation to the server; custom <code>APawn</code> classes must override <code>GetHandView</code> in C++ or replicate view rotation themselves). Dedicated servers are not supported in this version.</li>
+<li>No VR support.</li>
+<li>No hand meshes or animations. The plugin handles physics and input; drive your own hand mesh, icons or animations from the hand state (see <a href="#ui">Crosshair &amp; UI</a>).</li>
+<li>One hand per object: two players can't hold the same body at once.</li>
+<li>Enabling or disabling ragdolls and save-game persistence remain up to your game.</li>
+</ul>
+</section>
+
+<!-- ===================================================== -->
+<section id="support">
+<h2>Support &amp; credits</h2>
+<p>Email <a href="mailto:davidlespada@gmail.com">davidlespada@gmail.com</a> with your engine and plugin versions, whether you were host or client, and the shortest steps that show the problem. A short video helps a lot.</p>
+<h3>Recording credits</h3>
+<p>The example sounds in <code>/GrabAndDrag/Audio/Sounds</code> are third-party recordings released under <b>CC0 1.0</b> (public domain, free for commercial use, no attribution required). They are credited here anyway, and the code doesn't depend on them.</p>
+<table>
+<thead><tr><th>Asset</th><th>Original</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td><code>SW_GD_Impact_Soft_01-05</code></td><td>impactSoft_medium_000-004</td><td>Kenney, Impact Sounds</td></tr>
+<tr><td><code>SW_GD_Impact_SoftHeavy_01-03</code></td><td>impactSoft_heavy_000-002</td><td>Kenney, Impact Sounds</td></tr>
+<tr><td><code>SW_GD_Impact_Metal_01-05</code></td><td>impactMetal_medium_000-004</td><td>Kenney, Impact Sounds</td></tr>
+<tr><td><code>SW_GD_Creak_01-03</code></td><td>creak1-3</td><td>Kenney, RPG Audio</td></tr>
+<tr><td><code>SW_GD_Latch_01</code></td><td>metalLatch</td><td>Kenney, RPG Audio</td></tr>
+<tr><td><code>SW_GD_Click_01</code></td><td>metalClick</td><td>Kenney, RPG Audio</td></tr>
+<tr><td><code>SW_GD_Crack_01-02</code></td><td>wood_cracking_01-02</td><td>OpenGameArt, "100 CC0 metal and wood SFX" (rubberduck)</td></tr>
+<tr><td><code>SW_GD_Scrape_01-02</code></td><td>scrape-1, scrape-2</td><td>OpenGameArt, "Scrapes" (AntumDeluge)</td></tr>
+</tbody></table>
+<p>Sources:</p>
+<ul>
+<li><a href="https://kenney.nl/assets/impact-sounds" target="_blank" rel="noopener">kenney.nl/assets/impact-sounds</a></li>
+<li><a href="https://kenney.nl/assets/rpg-audio" target="_blank" rel="noopener">kenney.nl/assets/rpg-audio</a></li>
+<li><a href="https://opengameart.org/content/100-cc0-metal-and-wood-sfx" target="_blank" rel="noopener">opengameart.org/content/100-cc0-metal-and-wood-sfx</a></li>
+<li><a href="https://opengameart.org/content/scrapes" target="_blank" rel="noopener">opengameart.org/content/scrapes</a></li>
+<li>License: <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">creativecommons.org/publicdomain/zero/1.0</a></li>
+</ul>
+<p>The demo ragdoll is the Unreal Engine 5 mannequin (Manny) from Epic's templates, used under the Unreal Engine EULA.</p>
+<hr>
+<p class="foot-note">If the plugin works for you, a Fab review helps other developers find it.</p>
+<p class="foot-note">Grab &amp; Drag version <span data-version></span>, © 2026 David L. Espada. Unreal Engine is a trademark of Epic Games, Inc.</p>
+</section>
+
+</article>
+</main>
+
+<script>
+(() => {
+  const root = document.documentElement;
+
+  // Plugin version: bump the <meta name="plugin-version"> tag only.
+  const version = document.querySelector('meta[name="plugin-version"]').content;
+  for (const el of document.querySelectorAll('[data-version]')) el.textContent = version;
+
+  const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+  // Theme: follows the OS until the reader picks one.
+  const themeBtn = document.getElementById('theme');
+  const saved = store.get('gd-theme');
+  if (saved) root.dataset.theme = saved;
+  const label = () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    themeBtn.textContent = dark ? 'Light theme' : 'Dark theme';
+    return dark;
+  };
+  label();
+  themeBtn.addEventListener('click', () => { const next = label() ? 'light' : 'dark'; root.dataset.theme = next; store.set('gd-theme', next); label(); });
+
+  // Mirror sidebar TOC into the print-only index so exported PDFs keep a clickable Contents page.
+  const printGrid = document.getElementById('print-toc-grid');
+  if (printGrid) {
+    let group = null, ul = null;
+    for (const child of document.getElementById('toc').children) {
+      if (child.tagName === 'H4') {
+        group = document.createElement('div');
+        group.className = 'print-toc-group';
+        const h = document.createElement('h4');
+        h.textContent = child.textContent;
+        ul = document.createElement('ul');
+        group.append(h, ul);
+        printGrid.append(group);
+      } else if (child.tagName === 'A' && ul) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = child.getAttribute('href');
+        a.textContent = child.textContent;
+        li.append(a);
+        ul.append(li);
+      }
+    }
+  }
+
+  // Scrollable table containers (keeps desktop tables full-width and mobile tables readable).
+  for (const t of document.querySelectorAll('article table')) {
+    const w = document.createElement('div');
+    w.className = 'table-wrap';
+    t.replaceWith(w);
+    w.append(t);
+  }
+
+  // Copy buttons on code blocks (skip Blueprint flow diagrams).
+  for (const pre of document.querySelectorAll('pre:not(.flow)')) {
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(pre.querySelector('code').innerText); b.textContent = 'Copied'; }
+      catch { b.textContent = 'Select & copy'; }
+      setTimeout(() => (b.textContent = 'Copy'), 1500);
+    });
+    pre.appendChild(b);
+  }
+
+  // Scrollspy.
+  const links = [...document.querySelectorAll('#toc a')];
+  const byId = Object.fromEntries(links.map(a => [a.hash.slice(1), a]));
+  const sections = [...document.querySelectorAll('main section')];
+  const spy = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) {
+      links.forEach(a => a.classList.remove('on'));
+      byId[e.target.id]?.classList.add('on');
+    }
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => spy.observe(s));
+
+  // Search: headings (h2, h3) and code symbols in table rows. Results list in the sidebar;
+  // picking one scrolls to that heading or row and flashes it. The document itself is never hidden.
+  const q = document.getElementById('q');
+  const results = document.getElementById('results');
+  const toc = document.getElementById('toc');
+  const index = [];
+  const symbols = [];
+  for (const s of sections) {
+    const sectionName = s.querySelector('h2')?.textContent.trim() || '';
+    let sub = '';
+    for (const el of s.querySelectorAll('h2, h3, tr')) {
+      if (el.tagName === 'H2') { index.push({ name: sectionName, where: 'Section', el, heading: true }); continue; }
+      if (el.tagName === 'H3') { sub = el.textContent.trim(); index.push({ name: sub, where: sectionName, el, heading: true }); continue; }
+      const first = el.querySelector('td');
+      for (const c of el.querySelectorAll('td code')) {
+        const name = c.textContent.trim();
+        if (!name) continue;
+        // A symbol in the row's first cell is that row's subject; mentions elsewhere rank lower.
+        symbols.push({ name, key: `${name}|${s.id}`, pri: c.closest('td') === first ? 0 : 1, el,
+          where: sub ? `${sectionName} › ${sub}` : sectionName });
+      }
+    }
+  }
+  const seen = new Set();
+  for (const m of symbols.sort((a, b) => a.pri - b.pri)) {
+    if (seen.has(m.key)) continue;
+    seen.add(m.key);
+    index.push(m);
+  }
+
+  let matches = [], active = 0;
+  const flashTimers = new WeakMap();
+  const flash = el => {
+    clearTimeout(flashTimers.get(el));
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+    flashTimers.set(el, setTimeout(() => el.classList.remove('flash'), 1600));
+  };
+  const go = m => {
+    m.el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: m.heading ? 'start' : 'center' });
+    flash(m.el);
+    // Restart the highlight once a long smooth scroll arrives.
+    const stop = new AbortController();
+    addEventListener('scrollend', () => flash(m.el), { once: true, signal: stop.signal });
+    setTimeout(() => stop.abort(), 2500);
+    side.classList.remove('open');
+    menu.setAttribute('aria-expanded', 'false');
+  };
+  const render = () => {
+    results.replaceChildren();
+    if (!matches.length) {
+      const li = document.createElement('li');
+      li.className = 'r-empty';
+      li.textContent = 'No heading or symbol matches.';
+      results.append(li);
+      return;
+    }
+    matches.slice(0, 40).forEach((m, i) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      if (i === active) b.classList.add('on');
+      const n = document.createElement('span');
+      n.className = m.heading ? 'r-name r-heading' : 'r-name';
+      n.textContent = m.name;
+      const w = document.createElement('span');
+      w.className = 'r-where';
+      w.textContent = m.where;
+      b.append(n, w);
+      b.addEventListener('click', () => go(m));
+      li.append(b);
+      results.append(li);
+    });
+  };
+  const search = () => {
+    const term = q.value.trim().toLowerCase();
+    results.hidden = !term;
+    toc.hidden = !!term;
+    if (!term) return;
+    const score = m => {
+      const n = m.name.toLowerCase();
+      return n === term ? 0 : n.startsWith(term) ? 1 : n.includes(term) ? 2 : 9;
+    };
+    matches = index.map(m => [score(m), m]).filter(([s]) => s < 9).sort((a, b) => a[0] - b[0]).map(([, m]) => m);
+    active = 0;
+    render();
+  };
+  q.addEventListener('input', search);
+  q.addEventListener('keydown', e => {
+    if (!matches.length || results.hidden) return;
+    if (e.key === 'Enter') { e.preventDefault(); go(matches[active]); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const n = Math.min(matches.length, 40);
+      active = (active + (e.key === 'ArrowDown' ? 1 : -1) + n) % n;
+      render();
+      results.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
+    }
+  });
+  addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== q && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
+    if (e.key === 'Escape' && document.activeElement === q) { q.value = ''; search(); q.blur(); }
+  });
+
+  // Mobile menu.
+  const side = document.getElementById('side');
+  const menu = document.querySelector('.menu-btn');
+  menu.addEventListener('click', () => { const open = side.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); });
+  for (const a of links) a.addEventListener('click', () => { side.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); });
+})();
+</script>
+</body>
+</html>
