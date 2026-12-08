@@ -2,6 +2,7 @@
 
 Showcase site and playable Windows demo for **Grab & Drag** (Unreal Engine 5.6, 5.7, and 5.8 (5.9 support coming on release)).
 
+- **Get on Fab:** https://www.fab.com/listings/18cfb035-c2a0-4dcc-be64-d6a5d0c32786
 - **Showcase & feature clips:** https://dlespada.com/grab-and-drag/
 - **Playable Windows Demo (Single Player + 2-Player Listen-Server Co-op):** https://github.com/davidlespada/grab-and-drag/releases/latest
 - **Support:** davidlespada@gmail.com

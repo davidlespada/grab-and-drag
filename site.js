@@ -2,7 +2,7 @@
 // Fill these in at release. An empty fabUrl shows a disabled "Coming to Fab" button in the hero and hides
 // the other Fab links; an empty demoUrl hides demo links.
 const CONFIG = {
-  fabUrl: '',            // Fab listing URL (fill in once published)
+  fabUrl: 'https://www.fab.com/listings/18cfb035-c2a0-4dcc-be64-d6a5d0c32786',
   demoUrl: 'https://github.com/davidlespada/grab-and-drag/releases/latest',
   supportEmail: 'davidlespada@gmail.com',
   engines: 'UE 5.6–5.8', // keep in sync with the versions actually uploaded to Fab
